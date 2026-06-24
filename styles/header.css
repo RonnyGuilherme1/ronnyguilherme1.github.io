@@ -84,7 +84,7 @@ header .tags-color {
 }
 
 .icon-github {
-  background-color: white;
+  background-color: var(--gray-100);
   mask-image: url("/assets/icons/GitHub.svg");
   -webkit-mask-image: url("/assets/icons/GitHub.svg");
 }
@@ -108,7 +108,7 @@ header .tags-color {
 }
 
 .icon-ia {
-  background-color: var(--blue);
+  background-color: var(--purple);
   mask-image: url("/assets/icons/IA.svg");
   -webkit-mask-image: url("/assets/icons/ia.svg");
 }
