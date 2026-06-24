@@ -1,0 +1,60 @@
+#contact {
+  background-image: url("/assets/fundo_secundary.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  min-height: 787px;
+  padding-top: 128px;
+  text-align: center;
+}
+
+.text-contact {
+  text-align: center;
+}
+
+.text-contact strong {
+  color: var(--purple);
+  font: var(--subtitle);
+  padding-bottom: 8px;
+}
+
+.text-contact h1 {
+  font: var(--title-md);
+  color: var(--gray-100);
+  padding-bottom: 8px;
+}
+
+#links {
+  list-style: none;
+  display: flex;
+  margin: auto;
+  flex-direction: column;
+  width: 400px;
+  gap: 16px;
+  padding-top: 48px;
+}
+
+#links li {
+  background-color: var(--gray-500);
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+#links li a {
+  display: flex;
+  justify-content: space-between;
+}
+
+#links li .img1 {
+  padding-right: 8px;
+}
+
+#links span {
+  font: var(--text-md);
+  color: var(--gray-200);
+  width: 288px;
+  height: 22px;
+  padding-right: 12px;
+}

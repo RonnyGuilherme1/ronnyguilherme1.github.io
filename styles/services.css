@@ -1,0 +1,46 @@
+#services {
+  background-color: var(--gray-600);
+  min-height: 480px;
+  padding-top: 88px;
+  padding-bottom: 120px;
+}
+
+.text-services {
+  text-align: center;
+}
+
+.text-services h1 {
+  font: var(--title-md);
+  color: var(--gray-100);
+  padding-top: 8px;
+}
+
+#services h3 {
+  font: var(--title-sm);
+  padding-bottom: 8px;
+}
+
+#services .cards_service p {
+  font: var(--text-sm);
+}
+
+.cards_service {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 56px;
+  margin-bottom: 0px;
+}
+
+.card_service {
+  border: 1px solid var(--gray-500);
+  border-radius: 12px;
+  padding: 20px;
+}
+.card_service figure {
+  padding-bottom: 20px;
+}
+
+.card_service .text {
+  padding-right: 20px;
+}

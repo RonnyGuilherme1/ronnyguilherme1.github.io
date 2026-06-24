@@ -1,528 +1,357 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-br">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfólio de Ronny Guilherme, estudante de ADS, profissional de tecnologia na Conecta Ponto e Acesso e desenvolvedor em evolução com foco em sistemas, web e IA."
-    />
-    <title>Ronny Dev | Portfólio</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ronny | Portfólio</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="styles/styles.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="/images/projects/favicon.png" />
-    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <header class="site-header" id="topo">
-      <nav class="container navbar" aria-label="principal">
-        <a href="#inicio" class="logo">Ronny<span>Dev</span></a>
+    <header class="container">
+      <div class="hero">
+        <figure>
+          <img src="assets/img/ronny.png" alt="" />
+        </figure>
+        <div id="text-hero">
+          <div class="text-title">
+            <h3>Olá meu nome é <span>Ronny guilherme</span> e sou</h3>
+            <h1>DESENVOLVEDOR FULL-STACK</h1>
+          </div>
+          <div class="text-secudary">
+            <p>
+              Crio soluções digitais com foco em automação, organização e
+              melhoria de processos. <br />Estou em formação como desenvolvedor
+              full-stack e desenvolvo projetos práticos com apoio de IA,<br />
+              transformando ideias em sistemas úteis, funcionais e acessíveis.
+            </p>
+          </div>
+        </div>
+        <div class="tags">
+          <div class="tag github tags-color">
+            <span class="tag-icon icon-github"></span>
+            <p>GitHub</p>
+          </div>
 
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+          <div class="tag javascript tags-color">
+            <span class="tag-icon icon-javascript"></span>
+            <p>JavaScript</p>
+          </div>
 
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </nav>
+          <div class="tag css tags-color">
+            <span class="tag-icon icon-ia"></span>
+            <p>IA</p>
+          </div>
+
+          <div class="tag css tags-color">
+            <span class="tag-icon icon-python"></span>
+            <p>Python</p>
+          </div>
+
+          <div class="tag html tags-color">
+            <span class="tag-icon icon-html"></span>
+            <p>HTML</p>
+          </div>
+
+          <div class="tag css tags-color">
+            <span class="tag-icon icon-css"></span>
+            <p>CSS</p>
+          </div>
+        </div>
+        <div class="sets">
+          <span class="seta tag-seta"></span>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <section class="hero-section" id="inicio">
-        <div class="container hero-grid">
-          <div class="hero-text reveal">
-            <span class="badge"
-              >Tecnologia, sistemas e IA em evolução constante</span
-            >
+    <section id="projects" class="container">
+      <div class="text-projects">
+        <span>Meu Trabalho</span>
+        <h1>Veja os projetos em destaque</h1>
+      </div>
+      <section id="grid-projects">
+        <div class="cards">
+          <figure class="card">
+            <img
+              src="assets/img/projeto_1.png"
+              alt="Preview do projeto de controle financeiro"
+            />
 
-            <h1>
-              Ronny <br />
-              <span class="dev">Developer</span>
-            </h1>
-
-            <p class="hero-description code-typing-line" aria-live="polite">
-              <span class="code-prefix">&gt;</span>
-              <span id="typed-text"></span>
-              <span class="typing-cursor">|</span>
-            </p>
-
-            <div class="hero-buttons">
-              <a href="#projetos" class="btn btn-primary">Ver projetos</a>
-              <a href="#contato" class="btn btn-secondary">Entrar em contato</a>
-            </div>
-          </div>
-
-          <div class="hero-visual reveal">
-            <div class="code-window">
-              <div class="code-header">
-                <div class="dots" aria-hidden="true">
-                  <span class="dot dot-blue"></span>
-                  <span class="dot dot-yellow"></span>
-                  <span class="dot dot-gray"></span>
-                </div>
-                <span class="file-name">profile.py</span>
+            <figcaption>
+              <h2>Controle financeiro</h2>
+              <p>
+                Sistema criado para organizar a rotina financeira de forma
+                visual e prática, reunindo receitas, despesas, saldo, análises e
+                projeção de caixa em um só lugar. A proposta é facilitar o
+                acompanhamento dos números, ajudar na comparação entre períodos
+                e transformar os lançamentos financeiros em decisões mais claras
+                para o negócio.
+              </p>
+              <div class="project-tags" aria-label="Tecnologias usadas">
+                <img
+                  class="project-tag"
+                  src="assets/icons/python.svg"
+                  alt="Python"
+                  title="Python"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/JavaScript.svg"
+                  alt="JavaScript"
+                  title="JavaScript"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/jinja.svg"
+                  alt="Jinja"
+                  title="Jinja"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/HTML.svg"
+                  alt="HTML"
+                  title="HTML"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/CSS.svg"
+                  alt="CSS"
+                  title="CSS"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/postgre.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/IA.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
               </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="cards">
+          <figure class="card">
+            <img
+              src="assets/img/projeto_2.png"
+              alt="Preview do projeto de administração de clínica"
+            />
 
-              <pre><code><span class="py-var">dev_profile</span> <span class="py-operator">=</span> <span class="py-brace">{</span>
-  <span class="py-key">"nome"</span><span class="py-operator">:</span> <span class="py-string">"Ronny Guilherme"</span>,
-  <span class="py-key">"formacao"</span><span class="py-operator">:</span> <span class="py-string">"Téc. em DS + ADS 2º período"</span>,
-  <span class="py-key">"atuacao"</span><span class="py-operator">:</span> [<span class="py-string">"Suporte Secullum"</span>, <span class="py-string">"Desenvolvimento"</span>],
-  <span class="py-key">"stack"</span><span class="py-operator">:</span> [<span class="py-string">"Python"</span>, <span class="py-string">"PostgreSQL"</span>, <span class="py-string">"HTML"</span>, <span class="py-string">"CSS"</span>, <span class="py-string">"JS"</span>],
-  <span class="py-key">"estudando"</span><span class="py-operator">:</span> [<span class="py-string">"React"</span>, <span class="py-string">"TypeScript"</span>, <span class="py-string">"IA"</span>],
-  <span class="py-key">"status"</span><span class="py-operator">:</span> <span class="py-string">"evoluindo com projetos reais"</span>
-<span class="py-brace">}</span></code></pre>
-            </div>
-          </div>
+            <figcaption>
+              <h2>Igreja-ERP</h2>
+              <p>
+                Sistema desenvolvido para centralizar a administração da igreja,
+                reunindo membros, unidades, campanhas, avisos, contribuições e
+                financeiro em uma plataforma organizada. O objetivo é
+                simplificar a rotina da liderança, melhorar o controle das
+                informações e facilitar a gestão administrativa com clareza e
+                sobriedade.
+              </p>
+              <div class="project-tags" aria-label="Tecnologias usadas">
+                <img
+                  class="project-tag"
+                  src="assets/icons/typescript.svg"
+                  alt="TypeScript"
+                  title="TypeScript"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/React.svg"
+                  alt="React"
+                  title="React"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/nextdotjs.svg"
+                  alt="Next.js"
+                  title="Next.js"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/prisma.svg"
+                  alt="Prisma"
+                  title="Prisma"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/postgre.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/CSS.svg"
+                  alt="CSS"
+                  title="CSS"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/IA.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="cards">
+          <figure class="card">
+            <img
+              src="assets/img/projeto_3.png"
+              alt="Preview do projeto de painel operacional"
+            />
+
+            <figcaption>
+              <h2>Estoque para Empresa</h2>
+              <p>
+                Sistema voltado para o controle de peças, equipamentos de
+                clientes, manutenções, faturamentos e movimentações entre
+                empresas ou filiais. A plataforma ajuda a empresa a acompanhar o
+                que entra, onde cada peça está, quais itens foram usados em
+                manutenção e quais movimentações já foram realizadas ou
+                faturadas.
+              </p>
+              <div class="project-tags" aria-label="Tecnologias usadas">
+                <img
+                  class="project-tag"
+                  src="assets/icons/python.svg"
+                  alt="Python"
+                  title="Python"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/JavaScript.svg"
+                  alt="JavaScript"
+                  title="JavaScript"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/jinja.svg"
+                  alt="Jinja"
+                  title="Jinja"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/HTML.svg"
+                  alt="HTML"
+                  title="HTML"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/CSS.svg"
+                  alt="CSS"
+                  title="CSS"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/postgre.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
+                <img
+                  class="project-tag"
+                  src="assets/icons/IA.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                />
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
+    </section>
 
-      <section class="content-section" id="sobre">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="section-tag">Sobre</span>
-            <h2>Quem sou eu</h2>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-card reveal">
-              <p>
-                Sou apaixonado por tecnologia, em constante evolução e
-                construindo projetos com foco em desenvolvimento, sistemas e IA.
-                Tenho formação técnica em
-                <strong>Desenvolvimento de Sistemas</strong> pela ETE Ministro
-                Fernando Lyra e atualmente estou no
-                <strong>2º período de ADS pela FAMEESP</strong>.
-              </p>
-
-              <p>
-                Hoje atuo com tecnologia no dia a dia na
-                <strong>Conecta Ponto e Acesso</strong>, trabalhando com suporte
-                técnico ao sistema Secullum e também contribuindo com a parte de
-                desenvolvimento. Além disso, sigo participando de projetos
-                práticos, incluindo um sistema para igreja e iniciativas com uso
-                de Inteligência Artificial.
-              </p>
-            </div>
-
-            <div class="mini-cards reveal">
-              <div class="mini-card">
-                <strong>Trabalho atual</strong>
-                <span
-                  >Suporte técnico ao sistema Secullum na Conecta Ponto e
-                  Acesso</span
-                >
-              </div>
-              <div class="mini-card">
-                <strong>Atuação</strong>
-                <span
-                  >Apoio em desenvolvimento e evolução de sistemas no dia a
-                  dia</span
-                >
-              </div>
-              <div class="mini-card">
-                <strong>Projeto em foco</strong>
-                <span>Church ERP e aplicações com apoio de IA</span>
-              </div>
-              <div class="mini-card">
-                <strong>Formação</strong>
-                <span>Técnico em DS + ADS 2º período pela FAMEESP</span>
-              </div>
-            </div>
+    <section id="services">
+      <div class="text-services">
+        <span>Meus Serviços</span>
+        <h1>Como posso ajudar o seu negócio</h1>
+      </div>
+      <div class="cards_service">
+        <div class="card_service websites">
+          <figure>
+            <img src="assets/icons/websites.svg" alt="" />
+          </figure>
+          <div class="text">
+            <h3>Websites e Aplicativos</h3>
+            <p>Desenvolvimento de interfaces</p>
           </div>
         </div>
-      </section>
 
-      <section class="content-section" id="habilidades">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="section-tag">Habilidades</span>
-            <h2>Tecnologias, estudos e próximos passos</h2>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-card reveal">
-              <h3>Tecnologias com contato</h3>
-              <p>
-                Python, PostgreSQL, HTML, CSS e JavaScript aplicados em estudos
-                e projetos práticos.
-              </p>
-            </article>
-
-            <article class="skill-card reveal">
-              <h3>Atualmente estudando</h3>
-              <p>
-                JavaScript, SQL, Python e aprofundamento contínuo em construção
-                de sistemas.
-              </p>
-            </article>
-
-            <article class="skill-card reveal">
-              <h3>Próximos passos</h3>
-              <p>
-                Avançar no ecossistema JavaScript com React, TypeScript e
-                aplicações mais completas.
-              </p>
-            </article>
-
-            <article class="skill-card reveal">
-              <h3>Interesses atuais</h3>
-              <p>
-                Uso de IA em projetos, produtividade no desenvolvimento e
-                soluções úteis para o dia a dia.
-              </p>
-            </article>
+        <div class="card_service api">
+          <figure>
+            <img src="assets/icons/api.svg" alt="" />
+          </figure>
+          <div class="text">
+            <h3>API e banco de dados</h3>
+            <p>Criação de serviços do sistema</p>
           </div>
         </div>
-      </section>
 
-      <section class="content-section" id="projetos">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="section-tag">Projetos</span>
-            <h2>Projetos reais, internos e em evolução</h2>
-          </div>
-
-          <div class="projects-grid">
-            <article class="project-card reveal">
-              <span class="project-badge">Online</span>
-              <h3>Sistema de orçamento e controle financeiro</h3>
-              <p>
-                Aplicação web publicada com foco em organização financeira,
-                lançamentos, projeção de saldo, automações e relatórios. Projeto
-                em evolução contínua, com melhorias de estrutura, visual e
-                experiência do usuário.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://site-de-apresentacao.onrender.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <span class="project-badge project-badge-private">Interno</span>
-              <h3>Sistema interno de estoque</h3>
-              <p>
-                Projeto interno da Conecta Ponto e Acesso voltado para
-                organização do estoque de peças, apoio à rotina operacional e
-                melhoria do controle interno. O acesso público não está
-                disponível por se tratar de uma solução de uso interno.
-              </p>
-              <div class="project-links project-links-stack muted-text">
-                <button
-                  type="button"
-                  class="project-inline-button"
-                  data-gallery-target="estoque-gallery"
-                  aria-expanded="false"
-                  aria-controls="estoque-gallery"
-                >
-                  Ver imagens do projeto
-                </button>
-                <span>Projeto interno da Conecta Ponto e Acesso</span>
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <span class="project-badge project-badge-current">Atual</span>
-              <h3>Church ERP</h3>
-              <p>
-                Sistema web voltado para gestão e organização de igrejas, com
-                foco em membros, operação administrativa e controle financeiro.
-                O projeto segue em evolução e ainda falta concluir a integração
-                oficial da API do WhatsApp para fechar o fluxo de comunicação.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://churcherp.up.railway.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <span class="project-badge project-badge-planning"
-                >Em proposta</span
-              >
-              <h3>Portal do condomínio Recanto das Oliveiras</h3>
-              <p>
-                Projeto em estruturação para centralizar avisos, eventos,
-                assembleias, documentos, contato e prestação de contas do
-                condomínio em um ambiente digital mais organizado, moderno e
-                fácil de acompanhar.
-              </p>
-              <div class="project-links project-links-stack muted-text">
-                <button
-                  type="button"
-                  class="project-inline-button"
-                  data-gallery-target="condominio-gallery"
-                  aria-expanded="false"
-                  aria-controls="condominio-gallery"
-                >
-                  Ver imagens da proposta
-                </button>
-                <span>Projeto em apresentação para o condomínio</span>
-              </div>
-            </article>
-          </div>
-
-          <div
-            class="project-gallery-panel reveal"
-            id="estoque-gallery"
-            hidden
-            aria-live="polite"
-          >
-            <div class="project-gallery-header">
-              <div>
-                <span class="section-tag">Projeto interno</span>
-                <h3>Prévia visual do sistema interno de estoque</h3>
-                <p>Clicando você consegue visualizar melhor a imagem!</p>
-              </div>
-            </div>
-
-            <div class="project-gallery-grid">
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="estoque"
-                  data-lightbox-src="images/projects/Operacao.png"
-                  data-lightbox-alt="Print do painel do sistema interno de estoque"
-                  data-lightbox-caption="Painel inicial / visão geral do estoque"
-                  aria-label="Abrir imagem do painel inicial do sistema de estoque"
-                >
-                  <img
-                    src="images/projects/Operacao.png"
-                    alt="Print do painel do sistema interno de estoque"
-                  />
-                </button>
-                <figcaption>Painel inicial / visão geral do estoque</figcaption>
-              </figure>
-
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="estoque"
-                  data-lightbox-src="images/projects/Controle_geral.png"
-                  data-lightbox-alt="Print da tela de acompanhamento de peças e manutenções"
-                  data-lightbox-caption="Tela para o acompanhamento das peças e manutenções"
-                  aria-label="Abrir imagem da tela de acompanhamento do sistema de estoque"
-                >
-                  <img
-                    src="images/projects/Controle_geral.png"
-                    alt="Print da tela de acompanhamento de peças e manutenções"
-                  />
-                </button>
-                <figcaption>
-                  Tela para o acompanhamento das peças e manutenções
-                </figcaption>
-              </figure>
-
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="estoque"
-                  data-lightbox-src="images/projects/PDF.png"
-                  data-lightbox-alt="Print da geração de PDF no sistema de estoque"
-                  data-lightbox-caption="Como é gerado os PDFs no sistema"
-                  aria-label="Abrir imagem da geração de PDF do sistema de estoque"
-                >
-                  <img
-                    src="images/projects/PDF.png"
-                    alt="Print da geração de PDF no sistema de estoque"
-                  />
-                </button>
-                <figcaption>Como é gerado os PDFs no sistema</figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div
-            class="project-gallery-panel reveal"
-            id="condominio-gallery"
-            hidden
-            aria-live="polite"
-          >
-            <div class="project-gallery-header">
-              <div>
-                <span class="section-tag">Projeto em proposta</span>
-                <h3>Prévia visual da proposta para o condomínio</h3>
-                <p>Clicando você consegue visualizar melhor a imagem!</p>
-              </div>
-            </div>
-
-            <div class="project-gallery-grid">
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="condominio"
-                  data-lightbox-src="images/projects/inicial.png"
-                  data-lightbox-alt="Proposta visual da tela inicial do portal do condomínio"
-                  data-lightbox-caption="Tela inicial com visão geral, acesso rápido e comunicação principal"
-                  aria-label="Abrir imagem da proposta da tela inicial do condomínio"
-                >
-                  <img
-                    src="images/projects/inicial.png"
-                    alt="Proposta visual da tela inicial do portal do condomínio"
-                  />
-                </button>
-                <figcaption>
-                  Tela inicial com visão geral, acesso rápido e comunicação
-                  principal
-                </figcaption>
-              </figure>
-
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="condominio"
-                  data-lightbox-src="images/projects/assembleia.png"
-                  data-lightbox-alt="Proposta visual da área de avisos e eventos do condomínio"
-                  data-lightbox-caption="Área para avisos, eventos e comunicados importantes do condomínio"
-                  aria-label="Abrir imagem da proposta da área de avisos do condomínio"
-                >
-                  <img
-                    src="images/projects/assembleia.png"
-                    alt="Proposta visual da área de avisos e eventos do condomínio"
-                  />
-                </button>
-                <figcaption>
-                  Área para assembleias, documentos das que passaram.
-                </figcaption>
-              </figure>
-
-              <figure class="project-gallery-card">
-                <button
-                  type="button"
-                  class="project-gallery-trigger"
-                  data-lightbox-group="condominio"
-                  data-lightbox-src="images/projects/documentos.png"
-                  data-lightbox-alt="Proposta visual da área de documentos e serviços do condomínio"
-                  data-lightbox-caption="Espaço pensado para documentos, contatos úteis e acesso a serviços"
-                  aria-label="Abrir imagem da proposta da área de documentos do condomínio"
-                >
-                  <img
-                    src="images/projects/documentos.png"
-                    alt="Proposta visual da área de documentos e serviços do condomínio"
-                  />
-                </button>
-                <figcaption>
-                  Espaço pensado para documentos, contatos úteis e acesso a
-                  serviços.
-                </figcaption>
-              </figure>
-            </div>
+        <div class="card_service devops">
+          <figure>
+            <img src="assets/icons/devops.svg" alt="" />
+          </figure>
+          <div class="text">
+            <h3>DevOps</h3>
+            <p>Gestão e infraestrutura da aplicação</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="content-section" id="contato">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="section-tag">Contato</span>
-            <h2>Vamos conversar</h2>
-          </div>
-
-          <div class="contact-card reveal">
-            <p>
-              Estou aberto a conexões, oportunidades e projetos para continuar
-              evoluindo como desenvolvedor, especialmente em sistemas web,
-              aplicações com IA e soluções que gerem valor real no dia a dia.
-            </p>
-
-            <div class="contact-links">
-              <a
-                href="https://github.com/RonnyGuilherme1"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-                >GitHub</a
-              >
-              <a
-                href="https://www.linkedin.com/in/ronny-guilherme-4a80371a1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-                >LinkedIn</a
-              >
-              <a
-                href="mailto:ronnyguilherme.silva@outlook.com"
-                class="btn btn-secondary"
-                >Email</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <div
-      class="lightbox"
-      id="project-lightbox"
-      hidden
-      aria-hidden="true"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Galeria de imagens dos projetos"
-    >
-      <button
-        type="button"
-        class="lightbox-close"
-        id="lightbox-close"
-        aria-label="Fechar galeria"
-      >
-        ×
-      </button>
-
-      <button
-        type="button"
-        class="lightbox-nav lightbox-prev"
-        id="lightbox-prev"
-        aria-label="Imagem anterior"
-      >
-        ‹
-      </button>
-
-      <div class="lightbox-content">
-        <img src="" alt="" class="lightbox-image" id="lightbox-image" />
-        <p class="lightbox-caption" id="lightbox-caption"></p>
+    <section id="contact" class="container">
+      <div class="text-contact">
+        <strong>Contato</strong>
+        <h1>Gostou do meu trabalho?</h1>
+        <p>Entre em contato ou acompanhe as minhas redes sociais!</p>
       </div>
 
-      <button
-        type="button"
-        class="lightbox-nav lightbox-next"
-        id="lightbox-next"
-        aria-label="Próxima imagem"
-      >
-        ›
-      </button>
-    </div>
+      <ul id="links">
+        <li class="link">
+          <a
+            href="https://www.linkedin.com/in/ronny-guilherme-4a80371a1/"
+            target="_blank"
+          >
+            <img class="img1" src="assets/icons/LinkedinLogo.svg" alt="" />
+            <span>Linkedin</span>
+            <img src="assets/icons/ArrowUpRight.svg" alt="" />
+          </a>
+        </li>
 
-    <script src="js/main.js?v=3"></script>
+        <li class="link">
+          <a href="https://github.com/RonnyGuilherme1" target="_blank">
+            <img class="img1" src="assets/icons/GithubLogo.svg" alt="" />
+            <span>GitHub</span>
+            <img src="assets/icons/ArrowUpRight.svg" alt="" />
+          </a>
+        </li>
+
+        <li class="link">
+          <a href="mailto:ronnyguilherme.sivla@outlook.com" target="_blank">
+            <img class="img1" src="assets/icons/EnvelopeSimple.svg" alt="" />
+            <span>E-Mail</span>
+            <img src="assets/icons/ArrowUpRight.svg" alt="" />
+          </a>
+        </li>
+      </ul>
+    </section>
   </body>
 </html>

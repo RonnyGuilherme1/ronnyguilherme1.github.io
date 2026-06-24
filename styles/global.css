@@ -1,0 +1,54 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gray-100: #e2e4e9;
+  --gray-200: #c0c4ce;
+  --gray-300: #878ea1;
+  --gray-400: #24262cf1;
+  --gray-500: #16181d;
+  --gray-600: #0d0e11;
+
+  --red: #e3646e;
+  --purple: #bb72e9;
+  --blue: #3996db;
+  --green: #82bc4f;
+  --yellow: #eabd5f;
+
+  --font-family-title: "Asap", sans-serif;
+  --title-lg: 700 56px/120% var(--font-family-title);
+  --title-md: 700 24px/120% var(--font-family-title);
+  --title-sm: 700 16px/120% var(--font-family-title);
+
+  --font-family-subtitle: "Inconsolata", monospace;
+  --subtitle: 400 20px/120% var(--font-family-subtitle);
+
+  --font-family-text: "Maven Pro", sans-serif;
+  --text-md: 400 16px/140% var(--font-family-text);
+  --text-sm: 400 14px/140% var(--font-family-text);
+}
+
+body {
+  color: var(--gray-200);
+  background-color: var(--gray-600);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+span {
+  font: var(--subtitle);
+  color: var(--red);
+  padding-bottom: 8px;
+}
+
+.container {
+  width: min(100%, 1920px);
+  margin-inline: auto;
+  padding-inline: 120px;
+}
