@@ -32,28 +32,33 @@
   });
   text.replaceChildren(...words.flatMap((w) => [w, " "]));
 
-  let pinned = false;
+  let pinned = false; // percurso na horizontal (telas grandes)
+  let staged = false; // projetos no palco fixo
   let travel = 0;
 
   function layout() {
     const motion = !calm.matches;
     pinned = motion && roomy.matches;
     root.classList.toggle("motion", motion);
+    staged = motion && Boolean(screens) && innerHeight >= 600;
+    root.classList.toggle("staged", staged);
     root.classList.toggle("pinned", pinned);
     root.classList.toggle("short", innerHeight < 800);
     state.mid = innerHeight < 800 ? -0.2 : 0;
     journey.classList.toggle("is-wide", pinned);
     if (pinned) {
-      layoutDeck();
       travel = track.scrollWidth - innerWidth;
       journey.style.height = travel + innerHeight + "px";
     } else {
       journey.style.height = "";
       track.style.transform = "";
       items.forEach((i) => i.classList.add("lit"));
-      cards.forEach((c) => {
+    }
+    if (staged) layoutStage();
+    else {
+      cards.forEach((c, i) => {
         c.style.cssText = `--own: ${c.dataset.tint}`;
-        c.querySelectorAll(".project-text > *, .roll > span").forEach((el) => (el.style.cssText = ""));
+        [names[i], ...copies[i]].forEach((el) => (el.style.cssText = ""));
       });
     }
     if (!motion) words.forEach((w) => w.style.removeProperty("--lit"));
@@ -158,190 +163,129 @@
     });
   }
 
-  // ---- Projetos: palco com a tela em lâminas de quatro faces ----
-  const SLATS = 9;
-  const title = cards.map((card) => {
-    // cada letra do nome rola sozinha
-    const h3 = card.querySelector("h3");
-    const name = h3.textContent.trim();
-    const letters = [];
-    h3.setAttribute("aria-label", name);
-    h3.replaceChildren(
-      ...name.split(" ").map((word) => {
-        const box = document.createElement("span");
-        box.className = "roll";
-        box.setAttribute("aria-hidden", "true");
-        [...word].forEach((char) => {
-          const letter = document.createElement("span");
-          letter.textContent = char;
-          letters.push(letter);
-          box.append(letter);
-        });
-        return box;
+  // ---- Projetos: telas que se desfazem e se remontam ----
+  const stage = document.createElement("canvas");
+  stage.className = "stage";
+  stage.setAttribute("aria-hidden", "true");
+  $(".projects-stick").prepend(stage);
+  const screens = calm.matches ? null : window.createScreens(stage);
+  const shots = cards.map((card) => [...card.querySelectorAll(".screen img")]);
+  const names = cards.map((card) => card.querySelector("h3"));
+  const copies = cards.map((card) => [...card.querySelectorAll(".project-text > :not(h3)")]);
+  const PHONE = 420 / 909;
+  let images = cards.map(() => []);
+  let imageWidth = 0;
+  let frameBox = { w: 1, h: 1, y: 0 };
+
+  function layoutStage() {
+    const tall = stage.clientHeight || innerHeight;
+    const text = Math.min(...cards.map((c) => c.querySelector(".project-text").offsetTop));
+    const wide = innerWidth >= 900;
+    const top = wide ? 84 : 78;
+    // o nome fica por cima da parte de baixo da tela
+    const room = (text - top) * (wide ? (tall < 760 ? 1.38 : 1.2) : 1.04);
+    const h = Math.min(room, (innerWidth * (wide ? 0.66 : 0.9)) / 1.6);
+    const half = tall / 2;
+    const y = wide ? top + h / 2 : top + Math.max(h, room) / 2;
+    frameBox = { w: (h * 1.6) / half, h: h / half, y: (half - y) / half };
+
+    const width = Math.min(1600, h * 1.6 * Math.min(devicePixelRatio || 1, 2) * 1.1);
+    if (Math.abs(width - imageWidth) < 40) return;
+    imageWidth = width;
+    shots.forEach((pair, i) =>
+      pair.forEach(async (img, j) => {
+        img.loading = "eager";
+        await img.decode().catch(() => {});
+        images[i][j] = screens.load(img, j ? width * 0.3 : width, j ? PHONE : 1.6);
       })
     );
-    return letters;
-  });
-  const copies = cards.map((card) => [...card.querySelectorAll(".project-text > :not(h3)")]);
-  const shots = cards.map((card) => card.querySelector(".screen img"));
-
-  const view = document.createElement("div");
-  view.className = "deck-view";
-  view.setAttribute("aria-hidden", "true");
-  view.innerHTML = '<div class="deck"><div class="deck-flat"></div></div>';
-  const deck = view.firstChild;
-  const flat = deck.firstChild;
-  const slats = Array.from({ length: SLATS }, () => {
-    const slat = document.createElement("div");
-    slat.className = "slat";
-    cards.forEach(() => slat.append(document.createElement("i")));
-    deck.append(slat);
-    return slat;
-  });
-  const phones = cards.map((card) => {
-    const phone = card.querySelector(".screen-phone");
-    if (!phone) return null;
-    const copy = phone.cloneNode();
-    copy.alt = "";
-    copy.className = "deck-phone";
-    deck.append(copy);
-    return copy;
-  });
-  $(".projects-stick").insertBefore(view, $(".projects-index"));
-
-  let slatWidth = 0;
-  let shown = -1;
-  const cover = (img, w, h) => {
-    const ratio = img.getAttribute("width") / img.getAttribute("height");
-    const width = Math.max(w, h * ratio);
-    return [`url("${img.src}")`, `${width}px ${width / ratio}px`];
-  };
-
-  function layoutDeck() {
-    const box = shots[0].parentElement;
-    const w = Math.floor(box.offsetWidth / SLATS) * SLATS;
-    const h = Math.round(w / 1.6);
-    slatWidth = w / SLATS;
-    shown = -1;
-    deck.style.cssText = `left:${box.offsetLeft}px; top:${box.offsetTop + (box.offsetHeight - h) / 2}px; width:${w}px; height:${h}px`;
-    slats.forEach((slat, i) => {
-      slat.style.left = `${i * slatWidth}px`;
-      slat.style.width = `${slatWidth + 0.7}px`;
-      [...slat.children].forEach((face, k) => {
-        const [image, size] = cover(shots[k], w, h);
-        face.style.backgroundImage = image;
-        face.style.backgroundSize = size;
-        face.style.backgroundPosition = `${-i * slatWidth}px 0`;
-        face.style.transform = `rotateY(${k * 90}deg) translateZ(${slatWidth / 2}px)`;
-      });
-    });
   }
 
-  const arc = (v) => Math.sin(Math.PI * clamp(v));
+  let speed = 0;
+  let lastScroll = scrollY;
 
   function animateProjects() {
     const n = cards.length;
+    const box = projects.getBoundingClientRect();
+    if (box.top > innerHeight || box.bottom < 0) return HOME;
     const raw = progress(projects) * n;
     const index = Math.min(n - 1, Math.floor(raw));
-    // o projeto fica parado 60% do trecho e troca no restante
-    const turn = index === n - 1 ? 0 : clamp((raw - index - 0.6) / 0.4);
-    const enter = smooth(clamp(1.15 - projects.getBoundingClientRect().top / innerHeight));
+    const last = index === n - 1;
+    const part = Math.min(1, raw - index);
+    const leave = last ? 0 : clamp((part - 0.5) / 0.44);
+    const arrive = last ? 1 : 1 - clamp((part - 0.56) / 0.44);
 
+    // nomes: a própria letra estica e comprime (fonte variável)
     cards.forEach((card, i) => {
-      const leaving = i === index;
-      const arriving = i === index + 1;
-      // 1 = no lugar; o próximo entra quando o atual está terminando de sair
-      const here = leaving ? 1 - clamp(turn / 0.4) : arriving ? clamp((turn - 0.3) / 0.55) : 0;
-      card.style.visibility = here > 0 ? "visible" : "hidden";
-      if (!here) return;
-      const way = leaving ? -1 : 1;
-      title[i].forEach((letter, j) => {
-        const wait = (j / title[i].length) * 0.6;
-        const k = smooth(clamp(here * 1.6 - (leaving ? 0.6 - wait : wait)));
-        letter.style.transform = `translateY(${way * (1 - k) * 115}%) rotate(${way * (1 - k) * 12}deg)`;
-      });
+      const here = i === index ? 1 - clamp(leave / 0.62) : i === index + 1 ? clamp((1 - arrive - 0.34) / 0.6) : 0;
+      card.style.visibility = here > 0.01 ? "visible" : "hidden";
+      if (here <= 0.01) return;
+      const k = smooth(here);
+      const going = i === index;
+      const name = names[i];
+      name.style.fontStretch = `${62 + 63 * k}%`;
+      name.style.fontWeight = Math.round(260 + 340 * k);
+      name.style.opacity = clamp(k * 1.5);
+      name.style.filter = k > 0.98 ? "none" : `blur(${((1 - k) * 14).toFixed(1)}px)`;
+      name.style.transform = `translate3d(${(going ? -1 : 1) * (1 - k) * 9}vw, 0, 0)`;
       copies[i].forEach((el, j) => {
-        const k = smooth(clamp(here * 1.5 - (j / copies[i].length) * 0.5));
-        el.style.opacity = k;
-        el.style.transform = `translateX(${way * (1 - k) * 46}px)`;
+        const own = smooth(clamp(here * 1.6 - (j / copies[i].length) * 0.6));
+        el.style.opacity = own;
+        el.style.transform = `translate3d(0, ${(going ? -1 : 1) * (1 - own) * 26}px, 0)`;
       });
     });
 
-    // lâminas: giram 90 graus, da esquerda para a direita
-    const moving = turn > 0 && turn < 1;
-    deck.classList.toggle("is-turning", moving);
-    if (moving) {
-      slats.forEach((slat, i) => {
-        const k = smooth(clamp(turn * 1.9 - (i / (SLATS - 1)) * 0.9));
-        const push = arc(k) * slatWidth * 1.5 - slatWidth / 2;
-        slat.style.transform = `translateZ(${push}px) rotateY(${-90 * (index + k)}deg)`;
-        slat.children[index].style.setProperty("--dark", (1 - Math.cos((k * Math.PI) / 2)).toFixed(3));
-        slat.children[index + 1].style.setProperty("--dark", (1 - Math.sin((k * Math.PI) / 2)).toFixed(3));
-      });
-    }
-    const front = turn >= 1 ? index + 1 : index;
-    if (front !== shown) {
-      const [image, size] = cover(shots[front], deck.offsetWidth, deck.offsetHeight);
-      flat.style.backgroundImage = image;
-      flat.style.backgroundSize = size;
-      shown = front;
-    }
-    const swing = arc(turn);
-    deck.style.transform =
-      `translate3d(0, ${(1 - enter) * 34}%, ${-swing * 240 - (1 - enter) * 500}px) ` +
-      `rotateX(${5 - eased[1] * 6 + (1 - enter) * 42}deg) rotateY(${-15 + eased[0] * 10 + swing * 24}deg)`;
+    const enter = smooth(clamp(1.1 - box.top / innerHeight));
+    const small = innerWidth < 900;
+    const aspect = innerWidth / innerHeight;
+    const place = (i, open, side) => {
+      // a câmera não para: gira e se aproxima durante todo o projeto
+      const along = i === index ? (last ? part * 0.6 : part) : part - 1;
+      const sway = Math.sin(state.time * 0.5) * 0.02;
+      const turn = [
+        0.05 + eased[1] * -0.07 + (1 - enter) * 0.9 + Math.cos(state.time * 0.4) * 0.012,
+        (along - 0.28) * (small ? 0.42 : 0.62) + eased[0] * 0.14 + sway,
+      ];
+      const depth = -0.16 + along * 0.42 - (1 - enter) * 1.6;
+      const shared = {
+        turn, open, side,
+        tint: tints[i],
+        time: state.time,
+        bend: speed,
+        hover: state.pointer,
+        mouse: [eased[0] * aspect, eased[1] - frameBox.y],
+      };
+      const [main, phone] = images[i];
+      if (main) screens.draw(main, { ...shared, size: [frameBox.w, frameBox.h], place: [0, frameBox.y, depth], round: 0.02, erode: 1 });
+      if (phone) {
+        const h = frameBox.h * 0.74;
+        const x = frameBox.w * (small ? 0.36 : 0.46);
+        const lag = [turn[0], turn[1] * 1.5 - 0.16];
+        // acompanha a tela principal, um pouco à frente
+        const px = x * Math.cos(turn[1]);
+        const pz = -x * Math.sin(turn[1]) * -1;
+        screens.draw(phone, {
+          ...shared,
+          turn: lag,
+          mouse: [shared.mouse[0] - px, shared.mouse[1] + frameBox.h * 0.08],
+          size: [h * PHONE, h],
+          place: [px, frameBox.y - frameBox.h * 0.08, depth + 0.22 - pz * 0.4],
+          round: 0.045,
+          erode: 0.35,
+        });
+      }
+    };
+    screens.begin();
+    if (arrive < 1) place(index + 1, arrive, 1);
+    if (leave < 1) place(index, leave, -1);
 
-    phones.forEach((phone, i) => {
-      if (!phone) return;
-      const k = i === index ? 1 - smooth(clamp(turn / 0.4)) : i === index + 1 ? smooth(clamp((turn - 0.58) / 0.42)) : 0;
-      phone.style.opacity = clamp(k * 1.6);
-      phone.style.transform = `translate3d(${(1 - k) * 130}%, ${(1 - k) * 18}%, ${40 + k * 60}px) rotateY(${(1 - k) * -110}deg)`;
-    });
-
-    state.kick = swing;
-    const current = turn > 0.5 ? index + 1 : index;
+    state.kick = Math.sin(Math.PI * leave) * 0.8;
+    const current = !last && part > 0.74 ? index + 1 : index;
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-current", i === current);
       tab.style.setProperty("--fill", clamp(raw - i).toFixed(3));
     });
     return tints[current];
-  }
-
-  // Telas pequenas: a imagem se monta em lâminas ao entrar
-  const strips = cards.map((card, n) => {
-    const box = document.createElement("div");
-    box.className = "strips";
-    box.setAttribute("aria-hidden", "true");
-    const parts = Array.from({ length: 6 }, (_, i) => {
-      const part = document.createElement("i");
-      part.style.backgroundImage = `url("${shots[n].src}")`;
-      part.style.backgroundPosition = `${i * 20}% 0`;
-      box.append(part);
-      return part;
-    });
-    shots[n].after(box);
-    return parts;
-  });
-
-  function animateCards() {
-    let best = null;
-    cards.forEach((card, i) => {
-      const r = card.getBoundingClientRect();
-      if (r.top > innerHeight * 1.2 || r.bottom < -100) return;
-      const k = clamp((innerHeight * 0.96 - r.top) / (innerHeight * 0.62));
-      const screen = card.querySelector(".screen");
-      screen.style.setProperty("--in", smooth(k).toFixed(3));
-      screen.classList.toggle("is-building", k < 1);
-      if (k < 1) {
-        strips[i].forEach((part, j) => {
-          const own = smooth(clamp(k * 1.8 - (j / 5) * 0.8));
-          part.style.transform = `translateY(${(1 - own) * 40}%) rotateY(${(1 - own) * -95}deg)`;
-          part.style.opacity = clamp(own * 2);
-        });
-      }
-      if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.3) best = tints[i];
-    });
-    return best;
   }
 
   function animateJourney() {
@@ -407,7 +351,9 @@
     animateJobs();
     state.kick = 0;
     const inside = projects.getBoundingClientRect();
-    let goal = pinned ? animateProjects() : animateCards();
+    speed += (clamp((scrollY - lastScroll) / 90, -1, 1) - speed) * 0.09;
+    lastScroll = scrollY;
+    let goal = staged ? animateProjects() : HOME;
     if (!goal || inside.top > innerHeight * 0.5 || inside.bottom < innerHeight * 0.4) goal = HOME;
     goal.forEach((v, i) => (tint[i] += (v - tint[i]) * 0.06));
     root.style.setProperty("--tint", tint.map(Math.round).join(", "));
