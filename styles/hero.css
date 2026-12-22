@@ -19,8 +19,8 @@
 }
 
 .me img {
-  width: 76px;
-  height: 76px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px #5a8dff, 0 0 40px rgb(77 134 255 / 0.45);
 }
@@ -76,8 +76,8 @@
   }
 
   .me img {
-    width: 60px;
-    height: 60px;
+    width: 70px;
+    height: 70px;
   }
 }
 
