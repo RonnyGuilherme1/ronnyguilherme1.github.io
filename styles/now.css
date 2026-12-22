@@ -12,6 +12,7 @@
 }
 
 .now-text .word {
+  white-space: nowrap;
   opacity: var(--lit, 1);
 }
 

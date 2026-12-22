@@ -21,6 +21,7 @@
   --line: #2a2d33;
   --build: #4d86ff; /* azul do ícone */
   --study: #f3f5f8;
+  --ai: #b28bff;
   --tint: 77, 134, 255; /* muda com o projeto na tela */
   --side: clamp(20px, 5vw, 80px);
   --out: cubic-bezier(0.16, 1, 0.3, 1);

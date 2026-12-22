@@ -18,6 +18,7 @@
 
     const vec3 BLUE = vec3(0.24, 0.48, 1.0);
     const vec3 ICE = vec3(0.90, 0.93, 1.0);
+    const vec3 AI = vec3(0.62, 0.36, 1.0);
 
     // xyz = posição na tela, w = brilho
     vec4 shape(float id, out vec3 color) {
@@ -64,6 +65,13 @@
       float speed = 0.012 + aRand.z * 0.03;
       float x = fract(aRand.x + t * speed - uShift) * 2.0 - 1.0;
       float s = aRand.y - 0.5;
+      // uma parte vira a linha da IA, que costura as duas trilhas
+      if (aRand.w > 0.72) {
+        float w = (x + 1.0) * uAspect + uShift * 2.0 * (uAspect + 0.1);
+        float a = w * 2.6 + t * 0.25;
+        color = AI;
+        return vec4(x * (uAspect + 0.1), 0.20 * sin(a) + s * s * s * 0.22, cos(a) * 0.3, 1.0 - min(abs(s) * 1.6, 0.8));
+      }
       float y = (0.20 - 0.40 * aLane) + s * s * s * 0.55;
       y += 0.006 * sin(x * 14.0 + t * 1.6 + aLane * 2.0);
       return vec4(x * (uAspect + 0.1), y, 0.0, 1.0 - min(abs(s) * 1.7, 0.85));

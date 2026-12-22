@@ -71,14 +71,24 @@
   color: var(--study);
 }
 
+.lane-name-ai {
+  color: var(--ai);
+}
+
 /* Coluna: celular e movimento reduzido */
 .journey:not(.is-wide) .lane-name {
   display: inline-block;
-  margin: 40px 24px 0 0;
+  margin: 40px 12px 0 0;
+  font-size: 0.9375rem;
 }
 
 .journey:not(.is-wide) .track {
   margin-top: 28px;
+}
+
+/* A IA serpenteia entre as duas linhas */
+.journey:not(.is-wide) .track {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='120'%3E%3Cpath d='M3 0C3 30 23 30 23 60S3 90 3 120' fill='none' stroke='%23b28bff' stroke-width='2'/%3E%3C/svg%3E") 4px 0 repeat-y;
 }
 
 .journey:not(.is-wide) li {
@@ -165,9 +175,22 @@
   top: calc(50% - var(--lane) + 14px);
 }
 
+.is-wide .lane-name-ai {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .is-wide .lane-name-study {
   top: auto;
   bottom: calc(50% - var(--lane) + 14px);
+}
+
+/* Some à esquerda, onde ficam os nomes das linhas */
+.is-wide .track-window {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 190px, #000 270px);
+  mask-image: linear-gradient(to right, transparent 190px, #000 270px);
 }
 
 .is-wide .track {
@@ -186,6 +209,8 @@
 }
 
 .is-wide li h3 {
+  padding: 4px 14px 4px 0;
+  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
