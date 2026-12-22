@@ -32,8 +32,9 @@
         float x = p.x * cos(turn) + depth * sin(turn);
         float z = -p.x * sin(turn) + depth * cos(turn);
         float k = 1.0 / (1.0 - z * 0.45);
-        float size = mix(0.58, 0.29, uSmall);
-        vec2 at = mix(vec2(uAspect * 0.59, 0.18), vec2(0.0, 0.55), uSmall);
+        float fit = min(1.0, uAspect / 1.55); // janelas quadradas: letra menor
+        float size = mix(0.58 * fit, 0.29, uSmall);
+        vec2 at = mix(vec2(uAspect * 0.59, 0.18 + (1.0 - fit) * 0.8), vec2(0.0, 0.55), uSmall);
         vec2 q = vec2(x, p.y) * k * size + at;
         // algumas partículas orbitam soltas
         float loose = step(0.86, aRand.w);
@@ -166,9 +167,10 @@
         const turn = Math.sin(t * 0.45) * 0.42 + s.mouse[0] * 0.35;
         const depth = (r3 - 0.5) * 0.22;
         const z = -d.x * Math.sin(turn) + depth * Math.cos(turn);
-        const k = (small ? 0.29 : 0.58) / (1 - z * 0.45);
+        const fit = Math.min(1, aspect / 1.55);
+        const k = (small ? 0.29 : 0.58 * fit) / (1 - z * 0.45);
         let x = (d.x * Math.cos(turn) + depth * Math.sin(turn)) * k + (small ? 0 : aspect * 0.59);
-        let y = d.y * k + (small ? 0.55 : 0.18);
+        let y = d.y * k + (small ? 0.55 : 0.18 + (1 - fit) * 0.8);
         const loose = r4 > 0.9;
         if (loose) {
           const far = 0.08 + r3 * 0.35;
