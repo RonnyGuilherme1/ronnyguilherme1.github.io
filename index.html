@@ -1,357 +1,423 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ronny | Portfólio</title>
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <title>Ronny Guilherme | Desenvolvedor full-stack em formação</title>
+    <meta
+      name="description"
+      content="Portfólio de Ronny Guilherme, de Caruaru (PE): sistemas web para igrejas, condomínios, finanças e suporte técnico, e a trajetória de estudos em desenvolvimento full-stack."
+    />
+    <meta name="theme-color" content="#a3adbb" />
+    <link rel="canonical" href="https://ronnyguilherme1.github.io/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://ronnyguilherme1.github.io/" />
+    <meta property="og:title" content="Ronny Guilherme | Desenvolvedor full-stack em formação" />
+    <meta
+      property="og:description"
+      content="Sistemas web no ar, projetos em andamento e a trajetória de estudos na Rocketseat."
+    />
+    <meta property="og:image" content="https://ronnyguilherme1.github.io/assets/img/compartilhar.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles/styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
-    <header class="container">
-      <div class="hero">
-        <figure>
-          <img src="assets/img/ronny.png" alt="" />
-        </figure>
-        <div id="text-hero">
-          <div class="text-title">
-            <h3>Olá meu nome é <span>Ronny guilherme</span> e sou</h3>
-            <h1>DESENVOLVEDOR FULL-STACK</h1>
-          </div>
-          <div class="text-secudary">
-            <p>
-              Crio soluções digitais com foco em automação, organização e
-              melhoria de processos. <br />Estou em formação como desenvolvedor
-              full-stack e desenvolvo projetos práticos com apoio de IA,<br />
-              transformando ideias em sistemas úteis, funcionais e acessíveis.
-            </p>
-          </div>
-        </div>
-        <div class="tags">
-          <div class="tag github tags-color">
-            <span class="tag-icon icon-github"></span>
-            <p>GitHub</p>
-          </div>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-          <div class="tag javascript tags-color">
-            <span class="tag-icon icon-javascript"></span>
-            <p>JavaScript</p>
-          </div>
+    <!-- Topo: menu + apresentação -->
+    <header class="hero">
+      <nav class="nav container" aria-label="Principal">
+        <a class="nav-name" href="#topo" id="topo">Ronny Guilherme</a>
+        <ul>
+          <li><a href="#agora">Agora</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#percurso">Percurso</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
 
-          <div class="tag css tags-color">
-            <span class="tag-icon icon-ia"></span>
-            <p>IA</p>
+      <div class="hero-body container">
+        <div class="hero-text">
+          <h1>Desenvolvedor <span class="nowrap">full-stack</span> em formação, com sistemas no ar</h1>
+          <p>
+            Sou o Ronny, de Caruaru, Pernambuco. Trabalho com suporte técnico,
+            estudo programação na Rocketseat e construo sistemas para quem
+            ainda resolve a rotina em planilha e papel.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#projetos">Ver projetos</a>
+            <a class="button button-line" href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">GitHub</a>
+            <a class="button button-line" href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
-
-          <div class="tag css tags-color">
-            <span class="tag-icon icon-python"></span>
-            <p>Python</p>
-          </div>
-
-          <div class="tag html tags-color">
-            <span class="tag-icon icon-html"></span>
-            <p>HTML</p>
-          </div>
-
-          <div class="tag css tags-color">
-            <span class="tag-icon icon-css"></span>
-            <p>CSS</p>
-          </div>
-        </div>
-        <div class="sets">
-          <span class="seta tag-seta"></span>
         </div>
       </div>
+      <img
+        class="hero-photo"
+        src="assets/img/ronny.webp"
+        width="1000"
+        height="1250"
+        alt="Foto de Ronny Guilherme, de óculos e camiseta azul-marinho"
+      />
     </header>
 
-    <section id="projects" class="container">
-      <div class="text-projects">
-        <span>Meu Trabalho</span>
-        <h1>Veja os projetos em destaque</h1>
-      </div>
-      <section id="grid-projects">
-        <div class="cards">
-          <figure class="card">
-            <img
-              src="assets/img/projeto_1.png"
-              alt="Preview do projeto de controle financeiro"
-            />
-
-            <figcaption>
-              <h2>Controle financeiro</h2>
-              <p>
-                Sistema criado para organizar a rotina financeira de forma
-                visual e prática, reunindo receitas, despesas, saldo, análises e
-                projeção de caixa em um só lugar. A proposta é facilitar o
-                acompanhamento dos números, ajudar na comparação entre períodos
-                e transformar os lançamentos financeiros em decisões mais claras
-                para o negócio.
-              </p>
-              <div class="project-tags" aria-label="Tecnologias usadas">
-                <img
-                  class="project-tag"
-                  src="assets/icons/python.svg"
-                  alt="Python"
-                  title="Python"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/JavaScript.svg"
-                  alt="JavaScript"
-                  title="JavaScript"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/jinja.svg"
-                  alt="Jinja"
-                  title="Jinja"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/HTML.svg"
-                  alt="HTML"
-                  title="HTML"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/CSS.svg"
-                  alt="CSS"
-                  title="CSS"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/postgre.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/IA.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="cards">
-          <figure class="card">
-            <img
-              src="assets/img/projeto_2.png"
-              alt="Preview do projeto de administração de clínica"
-            />
-
-            <figcaption>
-              <h2>Igreja-ERP</h2>
-              <p>
-                Sistema desenvolvido para centralizar a administração da igreja,
-                reunindo membros, unidades, campanhas, avisos, contribuições e
-                financeiro em uma plataforma organizada. O objetivo é
-                simplificar a rotina da liderança, melhorar o controle das
-                informações e facilitar a gestão administrativa com clareza e
-                sobriedade.
-              </p>
-              <div class="project-tags" aria-label="Tecnologias usadas">
-                <img
-                  class="project-tag"
-                  src="assets/icons/typescript.svg"
-                  alt="TypeScript"
-                  title="TypeScript"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/React.svg"
-                  alt="React"
-                  title="React"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/nextdotjs.svg"
-                  alt="Next.js"
-                  title="Next.js"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/prisma.svg"
-                  alt="Prisma"
-                  title="Prisma"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/postgre.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/CSS.svg"
-                  alt="CSS"
-                  title="CSS"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/IA.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="cards">
-          <figure class="card">
-            <img
-              src="assets/img/projeto_3.png"
-              alt="Preview do projeto de painel operacional"
-            />
-
-            <figcaption>
-              <h2>Estoque para Empresa</h2>
-              <p>
-                Sistema voltado para o controle de peças, equipamentos de
-                clientes, manutenções, faturamentos e movimentações entre
-                empresas ou filiais. A plataforma ajuda a empresa a acompanhar o
-                que entra, onde cada peça está, quais itens foram usados em
-                manutenção e quais movimentações já foram realizadas ou
-                faturadas.
-              </p>
-              <div class="project-tags" aria-label="Tecnologias usadas">
-                <img
-                  class="project-tag"
-                  src="assets/icons/python.svg"
-                  alt="Python"
-                  title="Python"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/JavaScript.svg"
-                  alt="JavaScript"
-                  title="JavaScript"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/jinja.svg"
-                  alt="Jinja"
-                  title="Jinja"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/HTML.svg"
-                  alt="HTML"
-                  title="HTML"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/CSS.svg"
-                  alt="CSS"
-                  title="CSS"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/postgre.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-                <img
-                  class="project-tag"
-                  src="assets/icons/IA.svg"
-                  alt="PostgreSQL"
-                  title="PostgreSQL"
-                />
-              </div>
-            </figcaption>
-          </figure>
+    <main id="conteudo">
+      <!-- Momento atual -->
+      <section id="agora" class="now">
+        <div class="container">
+          <div class="now-head">
+            <h2>Onde estou agora</h2>
+            <p>Atualizado em dezembro de 2026</p>
+          </div>
+          <dl class="now-list">
+            <div class="now-item now-work">
+              <dt>Trabalhando</dt>
+              <dd>
+                <strong>Suporte técnico na Conecta Ponto e Acesso</strong>
+                Atendo empresas que usam o sistema de ponto Secullum e
+                desenvolvo ferramentas internas para a equipe.
+              </dd>
+            </div>
+            <div class="now-item now-build">
+              <dt>Produzindo</dt>
+              <dd>
+                <strong>Selavium, Condomiva e Contreza</strong>
+                Três produtos que mantenho sob a marca
+                <a href="https://arcaron-site.onrender.com/" target="_blank" rel="noopener">Arcaron</a>.
+                O Condomiva está na fase final antes do lançamento.
+              </dd>
+            </div>
+            <div class="now-item now-study">
+              <dt>Estudando</dt>
+              <dd>
+                <strong>Full-stack na Rocketseat, etapa de JavaScript</strong>
+                Passei por HTML, CSS, Flexbox, Grid e responsividade.
+                TypeScript e React são os próximos.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
-    </section>
 
-    <section id="services">
-      <div class="text-services">
-        <span>Meus Serviços</span>
-        <h1>Como posso ajudar o seu negócio</h1>
-      </div>
-      <div class="cards_service">
-        <div class="card_service websites">
-          <figure>
-            <img src="assets/icons/websites.svg" alt="" />
-          </figure>
-          <div class="text">
-            <h3>Websites e Aplicativos</h3>
-            <p>Desenvolvimento de interfaces</p>
+      <!-- Projetos -->
+      <section id="projetos" class="projects">
+        <div class="container">
+          <h2>Projetos</h2>
+
+          <article class="project project-wide">
+            <div class="shot shot-selavium">
+              <img
+                class="shot-screen"
+                src="assets/img/selavium-painel.webp"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                alt="Painel do Selavium com membros ativos, campanhas, avisos e aniversariantes do mês"
+              />
+              <img
+                class="shot-phone"
+                src="assets/img/selavium-app.webp"
+                width="420"
+                height="909"
+                loading="lazy"
+                alt="Portal do membro do Selavium no celular, com agenda e mural de avisos"
+              />
+            </div>
+            <div class="project-text">
+              <div>
+                <h3>Selavium</h3>
+                <p class="project-status">Gestão para igrejas, no ar em beta</p>
+              </div>
+              <div>
+                <p>
+                  Começou como Igreja-ERP e hoje reúne membros, tesouraria,
+                  campanhas e avisos em um só lugar. Cada igreja tem seus dados
+                  separados, e os membros acompanham tudo por um portal próprio
+                  no celular.
+                </p>
+                <ul class="tech" aria-label="Tecnologias">
+                  <li>TypeScript</li>
+                  <li>Next.js</li>
+                  <li>NestJS</li>
+                  <li>Prisma</li>
+                  <li>PostgreSQL</li>
+                  <li>React Native</li>
+                </ul>
+                <a class="link" href="https://selavium.com.br" target="_blank" rel="noopener">Visitar selavium.com.br</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="project-pair">
+            <article class="project">
+              <div class="shot shot-contreza">
+                <img
+                  class="shot-screen"
+                  src="assets/img/contreza-site.webp"
+                  width="1380"
+                  height="862"
+                  loading="lazy"
+                  alt="Página inicial do Contreza com uma prévia do orçamento mensal"
+                />
+              </div>
+              <div class="project-text">
+                <div>
+                  <h3>Contreza</h3>
+                  <p class="project-status">Finanças pessoais, no ar</p>
+                </div>
+                <div>
+                  <p>
+                    É o antigo Controle Financeiro. Organiza receitas, despesas
+                    e orçamento por categoria, projeta o caixa dos próximos
+                    meses e exporta relatórios em PDF e Excel.
+                  </p>
+                  <ul class="tech" aria-label="Tecnologias">
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>PostgreSQL</li>
+                  </ul>
+                  <a class="link" href="https://controle-financeiro-uiri.onrender.com" target="_blank" rel="noopener">Visitar o Contreza</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="shot shot-condomiva">
+                <img
+                  class="shot-screen"
+                  src="assets/img/condomiva-painel.webp"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  alt="Tela financeira do Condomiva com receitas, despesas e evolução do saldo"
+                />
+              </div>
+              <div class="project-text">
+                <div>
+                  <h3>Condomiva</h3>
+                  <p class="project-status">Gestão de condomínios, em fase final</p>
+                </div>
+                <div>
+                  <p>
+                    Liga moradores, síndico e portaria no mesmo sistema:
+                    chamados, encomendas, reservas de espaços, assembleias e
+                    prestação de contas.
+                  </p>
+                  <ul class="tech" aria-label="Tecnologias">
+                    <li>TypeScript</li>
+                    <li>Next.js</li>
+                    <li>React</li>
+                    <li>Tailwind CSS</li>
+                    <li>PostgreSQL</li>
+                  </ul>
+                  <a class="link" href="https://condomiva.onrender.com" target="_blank" rel="noopener">Visitar o Condomiva</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="project project-row">
+            <div class="shot shot-conecta">
+              <img
+                class="shot-screen"
+                src="assets/img/conecta-estoque.webp"
+                width="1600"
+                height="894"
+                loading="lazy"
+                alt="Tela de operação da primeira versão, com unidades em estoque e movimentações recentes"
+              />
+            </div>
+            <div class="project-text">
+              <h3>Conecta Suporte</h3>
+              <p class="project-status">Sistema interno, em uso na equipe de suporte</p>
+              <p>
+                Nasceu como um controle de estoque de peças em Flask, que é a
+                tela mostrada aqui. Foi reescrito para cuidar também das filas
+                de treinamento e manutenção, com acesso definido por perfil.
+              </p>
+              <ul class="tech" aria-label="Tecnologias">
+                <li>TypeScript</li>
+                <li>Next.js</li>
+                <li>NestJS</li>
+                <li>Prisma</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Percurso: duas linhas em paralelo -->
+      <section id="percurso" class="journey">
+        <div class="container">
+          <div class="journey-head">
+            <h2>Meu percurso no desenvolvimento</h2>
+            <p>
+              Aprendo a base e entrego produto ao mesmo tempo. Nos sistemas,
+              desenvolvo com apoio de IA. Nos estudos, volto aos fundamentos
+              para entender cada parte do que coloco no ar.
+            </p>
+          </div>
+
+          <ol class="base">
+            <li>
+              <strong>Técnico em Desenvolvimento de Sistemas</strong>
+              ETE Ministro Fernando Lyra
+            </li>
+            <li>
+              <strong>Análise e Desenvolvimento de Sistemas</strong>
+              FAMEESP, cursado até o 2º período
+            </li>
+            <li>
+              <strong>Suporte técnico, desde 2025</strong>
+              Conecta Ponto e Acesso
+            </li>
+          </ol>
+
+          <div class="lanes">
+            <div class="lanes-head">
+              <h3 class="lane-build">O que produzi</h3>
+              <p>2026</p>
+              <h3 class="lane-study">O que estudei</h3>
+            </div>
+
+            <ol class="months">
+              <li>
+                <h4>Janeiro</h4>
+                <div class="build">
+                  <strong>Controle Financeiro</strong>
+                  Primeira versão publicada, em Python com Flask.
+                </div>
+              </li>
+              <li>
+                <h4>Março</h4>
+                <div class="build">
+                  <strong>Igreja-ERP</strong>
+                  Primeira versão do sistema que viraria o Selavium.
+                </div>
+              </li>
+              <li>
+                <h4>Abril</h4>
+                <div class="build">
+                  <strong>Condomiva</strong>
+                  Início do projeto, já em Next.js e TypeScript.
+                </div>
+              </li>
+              <li>
+                <h4>Junho</h4>
+                <div class="build">
+                  <strong>Primeiro portfólio</strong>
+                  A versão anterior deste site, em HTML e CSS.
+                </div>
+                <div class="study">
+                  <strong>Travelgram e Portal de notícias</strong>
+                  Projetos da trilha para praticar Flexbox e Grid.
+                </div>
+              </li>
+              <li>
+                <h4>Agosto</h4>
+                <div class="study">
+                  <strong>Responsividade e funções do CSS</strong>
+                  Media queries, transformações e layouts para celular.
+                </div>
+              </li>
+              <li>
+                <h4>Setembro</h4>
+                <div class="build">
+                  <strong>Conecta Suporte</strong>
+                  Reescrita do controle de estoque com NestJS e Next.js.
+                </div>
+              </li>
+              <li>
+                <h4>Outubro</h4>
+                <div class="build">
+                  <strong>Selavium e as telas em React</strong>
+                  O Igreja-ERP ganha nome e marca. O financeiro começa a trocar
+                  as telas antigas por React e TypeScript.
+                </div>
+              </li>
+              <li class="is-now">
+                <h4>Dezembro</h4>
+                <div class="build">
+                  <strong>Contreza</strong>
+                  Novo nome do financeiro, com aplicativo Android e assistente
+                  de IA.
+                </div>
+                <div class="study">
+                  <strong>JavaScript</strong>
+                  Conversor de moedas, o projeto em que estou agora.
+                </div>
+              </li>
+              <li class="is-next">
+                <h4>A seguir</h4>
+                <div class="build">
+                  <strong>Lançar o Condomiva</strong>
+                </div>
+                <div class="study">
+                  <strong>TypeScript e React na trilha</strong>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
+      </section>
 
-        <div class="card_service api">
-          <figure>
-            <img src="assets/icons/api.svg" alt="" />
-          </figure>
-          <div class="text">
-            <h3>API e banco de dados</h3>
-            <p>Criação de serviços do sistema</p>
-          </div>
+      <!-- Serviços -->
+      <section id="servicos" class="services">
+        <div class="container">
+          <h2>Como posso ajudar o seu negócio</h2>
+          <dl>
+            <div>
+              <dt>Sites e aplicativos</dt>
+              <dd>
+                Telas claras, que funcionam no computador e no celular.
+                <span>React, Next.js, React Native, HTML e CSS</span>
+              </dd>
+            </div>
+            <div>
+              <dt>APIs e banco de dados</dt>
+              <dd>
+                Cadastros, permissões, relatórios e integrações do sistema.
+                <span>Python, Flask, NestJS, Prisma e PostgreSQL</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Publicação e manutenção</dt>
+              <dd>
+                Colocar no ar, acompanhar e corrigir o que aparecer.
+                <span>Render, Neon, GitHub e GitHub Actions</span>
+              </dd>
+            </div>
+          </dl>
         </div>
+      </section>
+    </main>
 
-        <div class="card_service devops">
-          <figure>
-            <img src="assets/icons/devops.svg" alt="" />
-          </figure>
-          <div class="text">
-            <h3>DevOps</h3>
-            <p>Gestão e infraestrutura da aplicação</p>
-          </div>
-        </div>
+    <!-- Contato -->
+    <footer id="contato" class="contact">
+      <div class="container">
+        <h2>Gostou do meu trabalho? Vamos conversar.</h2>
+        <a class="contact-mail" href="mailto:ronnyguilherme.silva@outlook.com">ronnyguilherme.silva@outlook.com</a>
+        <ul>
+          <li>
+            <a href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">
+              <span class="icon icon-linkedin" aria-hidden="true"></span>LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">
+              <span class="icon icon-github" aria-hidden="true"></span>GitHub
+            </a>
+          </li>
+        </ul>
+        <p>Ronny Guilherme, Caruaru, PE. 2026.</p>
       </div>
-    </section>
-
-    <section id="contact" class="container">
-      <div class="text-contact">
-        <strong>Contato</strong>
-        <h1>Gostou do meu trabalho?</h1>
-        <p>Entre em contato ou acompanhe as minhas redes sociais!</p>
-      </div>
-
-      <ul id="links">
-        <li class="link">
-          <a
-            href="https://www.linkedin.com/in/ronny-guilherme-4a80371a1/"
-            target="_blank"
-          >
-            <img class="img1" src="assets/icons/LinkedinLogo.svg" alt="" />
-            <span>Linkedin</span>
-            <img src="assets/icons/ArrowUpRight.svg" alt="" />
-          </a>
-        </li>
-
-        <li class="link">
-          <a href="https://github.com/RonnyGuilherme1" target="_blank">
-            <img class="img1" src="assets/icons/GithubLogo.svg" alt="" />
-            <span>GitHub</span>
-            <img src="assets/icons/ArrowUpRight.svg" alt="" />
-          </a>
-        </li>
-
-        <li class="link">
-          <a href="mailto:ronnyguilherme.sivla@outlook.com" target="_blank">
-            <img class="img1" src="assets/icons/EnvelopeSimple.svg" alt="" />
-            <span>E-Mail</span>
-            <img src="assets/icons/ArrowUpRight.svg" alt="" />
-          </a>
-        </li>
-      </ul>
-    </section>
+    </footer>
   </body>
 </html>

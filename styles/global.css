@@ -1,54 +1,151 @@
-* {
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 :root {
-  --gray-100: #e2e4e9;
-  --gray-200: #c0c4ce;
-  --gray-300: #878ea1;
-  --gray-400: #24262cf1;
-  --gray-500: #16181d;
-  --gray-600: #0d0e11;
+  /* Cores tiradas da foto: camiseta (ink) e fundo do estúdio (steel) */
+  --ink: #14203a;
+  --ink-soft: #47536c;
+  --steel: #a3adbb;
+  --mist: #eaedf2;
+  --paper: #ffffff;
+  --line: #cfd5df;
 
-  --red: #e3646e;
-  --purple: #bb72e9;
-  --blue: #3996db;
-  --green: #82bc4f;
-  --yellow: #eabd5f;
+  /* As duas linhas do percurso */
+  --build: #2348c7;
+  --study: #f2a900;
+  --study-ink: #7d5300;
 
-  --font-family-title: "Asap", sans-serif;
-  --title-lg: 700 56px/120% var(--font-family-title);
-  --title-md: 700 24px/120% var(--font-family-title);
-  --title-sm: 700 16px/120% var(--font-family-title);
+  --space-section: clamp(72px, 10vw, 136px);
+}
 
-  --font-family-subtitle: "Inconsolata", monospace;
-  --subtitle: 400 20px/120% var(--font-family-subtitle);
-
-  --font-family-text: "Maven Pro", sans-serif;
-  --text-md: 400 16px/140% var(--font-family-text);
-  --text-sm: 400 14px/140% var(--font-family-text);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--gray-200);
-  background-color: var(--gray-600);
+  font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
-span {
-  font: var(--subtitle);
-  color: var(--red);
-  padding-bottom: 8px;
+:focus-visible {
+  outline: 3px solid var(--build);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+
+p,
+dd {
+  text-wrap: pretty;
 }
 
 .container {
-  width: min(100%, 1920px);
+  width: min(100% - 40px, 1200px);
   margin-inline: auto;
-  padding-inline: 120px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--build);
+  border-color: var(--build);
+}
+
+.button-line {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-line:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--build);
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

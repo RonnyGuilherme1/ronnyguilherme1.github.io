@@ -1,5 +1,7 @@
 @import url(global.css);
-@import url(header.css);
+@import url(hero.css);
+@import url(now.css);
 @import url(projects.css);
+@import url(journey.css);
 @import url(services.css);
 @import url(contact.css);

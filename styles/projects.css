@@ -1,111 +1,175 @@
-#projects {
-  background-color: var(--gray-400);
-  padding: 72px 0 40px;
-  min-height: 917px;
+.projects {
+  padding-block: var(--space-section);
 }
 
-.text-projects {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 40px;
-  padding: 0 16px;
+.projects h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
 }
 
-.text-projects span {
-  display: inline-block;
-  margin-bottom: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.8rem;
+.project-status {
+  margin-top: 4px;
+  color: var(--ink-soft);
 }
 
-.text-projects h1 {
-  font: var(--title-md);
-  color: var(--gray-100);
+.project {
+  margin-top: 48px;
 }
 
-#grid-projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: 24px;
-  width: min(1400px, 100%);
-  margin: 0 auto;
-  padding: 0 16px 56px;
-}
-
-.cards {
-  display: flex;
-  justify-content: center;
-  min-width: 0;
-}
-
-.card {
-  width: 100%;
-  background: var(--gray-500);
-  border-radius: 28px;
-  padding: 12px 12px 0;
+/* Cada produto aparece sobre a cor da própria marca */
+.shot {
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: clamp(20px, 4vw, 56px) clamp(20px, 4vw, 56px) 0;
 }
 
-.card > img {
+.shot-selavium {
+  background: #b98a3a;
+}
+
+.shot-contreza {
+  background: #43d6a0;
+}
+
+.shot-condomiva {
+  background: #0f766e;
+}
+
+.shot-conecta {
+  background: #0b5fa5;
+}
+
+.shot-screen {
   width: 100%;
-  aspect-ratio: 30 / 18;
-  display: block;
+  border-radius: 8px 8px 0 0;
+}
+
+.project-wide .shot-screen {
+  width: 84%;
+}
+
+.shot-phone {
+  position: absolute;
+  right: clamp(16px, 5vw, 64px);
+  bottom: -9%;
+  width: 21%;
+  border: 6px solid #0c0d10;
+  border-radius: clamp(14px, 2.4vw, 30px);
+}
+
+.project-wide .project-text {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 12px 48px;
+  margin-top: 28px;
+}
+
+.project-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin-top: 40px;
+}
+
+.project-pair .shot {
+  padding: 32px 0 0 32px;
+}
+
+/* Mostra a parte mais útil da tela em vez de reduzir tudo */
+.project-pair .shot-screen {
+  width: 100%;
+  height: clamp(220px, 27vw, 340px);
   object-fit: cover;
-  border-radius: 20px;
+  object-position: left top;
+  border-radius: 8px 0 0 0;
 }
 
-.card figcaption {
-  min-height: 112px;
-  padding: 16px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.project-pair .shot-contreza .shot-screen {
+  object-position: right 20%;
 }
 
-.card h2 {
-  margin: 0;
-  font: var(--title-sm);
-  color: var(--gray-100);
-  line-height: 1.25;
+.project-pair .project-text {
+  margin-top: 24px;
 }
 
-.card p {
-  margin: 0;
-  font: var(--text-sm);
-  color: var(--gray-300);
+.project-text p:not(.project-status) {
+  max-width: 62ch;
 }
 
-.project-tags {
+.project-pair .project-text > div + div,
+.project-row .project-status + p {
+  margin-top: 16px;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 48px;
+  margin-top: 88px;
+}
+
+.project-row .shot {
+  padding: 40px 40px 0;
+}
+
+.tech {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
+  gap: 8px;
+  margin-block: 20px;
 }
 
-.project-tag {
-  display: block;
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  padding: 6px;
-  margin-top: 8px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: rgba(192, 196, 206, 0.12);
-  object-fit: contain;
+.tech li {
+  padding: 4px 11px;
+  border-radius: 4px;
+  background: var(--mist);
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
-@media (max-width: 980px) {
-  #grid-projects {
-    grid-template-columns: repeat(2, minmax(220px, 1fr));
-  }
+.project-row .tech {
+  margin-bottom: 0;
 }
 
-@media (max-width: 680px) {
-  #grid-projects {
+@media (max-width: 860px) {
+  .project-wide .project-text,
+  .project-pair,
+  .project-row {
     grid-template-columns: 1fr;
+  }
+
+  .project-pair,
+  .project-pair .project:first-child {
+    margin-top: 0;
+  }
+
+  .project,
+  .project-pair .project:first-child,
+  .project-row {
+    margin-top: 56px;
+  }
+
+  .projects .container > .project:first-of-type {
+    margin-top: 36px;
+  }
+
+  .project-pair .shot-screen {
+    height: clamp(200px, 52vw, 380px);
+  }
+
+  .project-row {
+    gap: 24px;
+  }
+
+  .project-row .shot {
+    padding: 24px 24px 0;
+  }
+
+  .shot-phone {
+    border-width: 3px;
   }
 }

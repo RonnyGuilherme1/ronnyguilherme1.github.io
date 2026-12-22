@@ -1,0 +1,145 @@
+/* O fundo continua a parede da foto, então a imagem não tem borda */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(820px, 100svh);
+  overflow: hidden;
+  background: linear-gradient(#98a3b2, #aab4c1);
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 24px;
+}
+
+.nav-name {
+  font-weight: 700;
+  font-stretch: 112%;
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 28px;
+}
+
+.nav li a {
+  display: block;
+  padding-block: 6px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.nav li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.hero-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 40px 88px;
+}
+
+.hero-text {
+  width: min(100%, 640px);
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 5vw, 4.1rem);
+  font-weight: 720;
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+}
+
+.hero-text p {
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* O corte termina nos ombros, antes de a camiseta encostar na borda */
+.hero-photo {
+  position: absolute;
+  right: max(-24px, calc(50% - 700px));
+  bottom: 0;
+  width: auto;
+  height: 88%;
+  max-width: none;
+  aspect-ratio: 1000 / 925;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 74%, transparent),
+    linear-gradient(transparent, #000 22%);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 74%, transparent),
+    linear-gradient(transparent, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (max-width: 1080px) {
+  .hero-text {
+    width: 54%;
+  }
+
+  .hero-photo {
+    right: -150px;
+    height: 76%;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .nav ul {
+    gap: 20px;
+  }
+
+  .hero-body {
+    padding-block: 28px 0;
+  }
+
+  .hero-text {
+    width: 100%;
+  }
+
+  .hero-photo {
+    position: static;
+    align-self: center;
+    width: min(100%, 440px);
+    height: auto;
+    margin-top: -20px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+      linear-gradient(transparent, #000 26%);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+      linear-gradient(transparent, #000 26%);
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    padding-inline: 15px;
+  }
+}
