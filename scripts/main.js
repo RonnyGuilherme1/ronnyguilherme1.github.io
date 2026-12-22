@@ -44,6 +44,7 @@
     state.mid = innerHeight < 800 ? -0.2 : 0;
     journey.classList.toggle("is-wide", pinned);
     if (pinned) {
+      layoutDeck();
       travel = track.scrollWidth - innerWidth;
       journey.style.height = travel + innerHeight + "px";
     } else {
@@ -52,8 +53,7 @@
       items.forEach((i) => i.classList.add("lit"));
       cards.forEach((c) => {
         c.style.cssText = `--own: ${c.dataset.tint}`;
-        c.querySelector(".project-text").style.cssText = "";
-        c.querySelector(".screen").style.cssText = "";
+        c.querySelectorAll(".project-text > *, .roll > span").forEach((el) => (el.style.cssText = ""));
       });
     }
     if (!motion) words.forEach((w) => w.style.removeProperty("--lit"));
@@ -147,7 +147,7 @@
   }
 
   const tint = [...HOME];
-  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0 };
+  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0, kick: 0 };
   const ALPHA = { logo: 1, ribbon: 0.6, floor: 0.75, lanes: 1 };
 
   function animateWords() {
@@ -158,29 +158,148 @@
     });
   }
 
+  // ---- Projetos: palco com a tela em lâminas de quatro faces ----
+  const SLATS = 9;
+  const title = cards.map((card) => {
+    // cada letra do nome rola sozinha
+    const h3 = card.querySelector("h3");
+    const name = h3.textContent.trim();
+    const letters = [];
+    h3.setAttribute("aria-label", name);
+    h3.replaceChildren(
+      ...name.split(" ").map((word) => {
+        const box = document.createElement("span");
+        box.className = "roll";
+        box.setAttribute("aria-hidden", "true");
+        [...word].forEach((char) => {
+          const letter = document.createElement("span");
+          letter.textContent = char;
+          letters.push(letter);
+          box.append(letter);
+        });
+        return box;
+      })
+    );
+    return letters;
+  });
+  const copies = cards.map((card) => [...card.querySelectorAll(".project-text > :not(h3)")]);
+  const shots = cards.map((card) => card.querySelector(".screen img"));
+
+  const view = document.createElement("div");
+  view.className = "deck-view";
+  view.setAttribute("aria-hidden", "true");
+  view.innerHTML = '<div class="deck"><div class="deck-flat"></div></div>';
+  const deck = view.firstChild;
+  const flat = deck.firstChild;
+  const slats = Array.from({ length: SLATS }, () => {
+    const slat = document.createElement("div");
+    slat.className = "slat";
+    cards.forEach(() => slat.append(document.createElement("i")));
+    deck.append(slat);
+    return slat;
+  });
+  const phones = cards.map((card) => {
+    const phone = card.querySelector(".screen-phone");
+    if (!phone) return null;
+    const copy = phone.cloneNode();
+    copy.alt = "";
+    copy.className = "deck-phone";
+    deck.append(copy);
+    return copy;
+  });
+  $(".projects-stick").insertBefore(view, $(".projects-index"));
+
+  let slatWidth = 0;
+  let shown = -1;
+  const cover = (img, w, h) => {
+    const ratio = img.getAttribute("width") / img.getAttribute("height");
+    const width = Math.max(w, h * ratio);
+    return [`url("${img.src}")`, `${width}px ${width / ratio}px`];
+  };
+
+  function layoutDeck() {
+    const box = shots[0].parentElement;
+    const w = Math.floor(box.offsetWidth / SLATS) * SLATS;
+    const h = Math.round(w / 1.6);
+    slatWidth = w / SLATS;
+    shown = -1;
+    deck.style.cssText = `left:${box.offsetLeft}px; top:${box.offsetTop + (box.offsetHeight - h) / 2}px; width:${w}px; height:${h}px`;
+    slats.forEach((slat, i) => {
+      slat.style.left = `${i * slatWidth}px`;
+      slat.style.width = `${slatWidth + 0.7}px`;
+      [...slat.children].forEach((face, k) => {
+        const [image, size] = cover(shots[k], w, h);
+        face.style.backgroundImage = image;
+        face.style.backgroundSize = size;
+        face.style.backgroundPosition = `${-i * slatWidth}px 0`;
+        face.style.transform = `rotateY(${k * 90}deg) translateZ(${slatWidth / 2}px)`;
+      });
+    });
+  }
+
+  const arc = (v) => Math.sin(Math.PI * clamp(v));
+
   function animateProjects() {
     const n = cards.length;
     const raw = progress(projects) * n;
     const index = Math.min(n - 1, Math.floor(raw));
-    // cada projeto fica parado na maior parte do trecho e troca no fim
-    const slide = index === n - 1 ? 0 : smooth(clamp((raw - index - 0.68) / 0.32));
-    const position = index + slide;
+    // o projeto fica parado 60% do trecho e troca no restante
+    const turn = index === n - 1 ? 0 : clamp((raw - index - 0.6) / 0.4);
+    const enter = smooth(clamp(1.15 - projects.getBoundingClientRect().top / innerHeight));
+
     cards.forEach((card, i) => {
-      const d = i - position;
-      const near = Math.abs(d) < 0.99;
-      card.style.visibility = near ? "visible" : "hidden";
-      if (!near) return;
-      const show = clamp(1 - Math.abs(d) * 1.7);
-      const copy = card.querySelector(".project-text");
-      const screen = card.querySelector(".screen");
-      copy.style.opacity = show;
-      copy.style.transform = `translateY(${d * 160}px)`;
-      screen.style.opacity = clamp(1.25 - Math.abs(d) * 1.4);
-      screen.style.transform =
-        `translate3d(${d * 12}%, ${d * 72}%, ${-Math.abs(d) * 500}px) ` +
-        `rotateX(${d * -48 + 5 - eased[1] * 5}deg) rotateY(${-15 + eased[0] * 9}deg) rotateZ(${d * 7}deg)`;
+      const leaving = i === index;
+      const arriving = i === index + 1;
+      // 1 = no lugar; o próximo entra quando o atual está terminando de sair
+      const here = leaving ? 1 - clamp(turn / 0.4) : arriving ? clamp((turn - 0.3) / 0.55) : 0;
+      card.style.visibility = here > 0 ? "visible" : "hidden";
+      if (!here) return;
+      const way = leaving ? -1 : 1;
+      title[i].forEach((letter, j) => {
+        const wait = (j / title[i].length) * 0.6;
+        const k = smooth(clamp(here * 1.6 - (leaving ? 0.6 - wait : wait)));
+        letter.style.transform = `translateY(${way * (1 - k) * 115}%) rotate(${way * (1 - k) * 12}deg)`;
+      });
+      copies[i].forEach((el, j) => {
+        const k = smooth(clamp(here * 1.5 - (j / copies[i].length) * 0.5));
+        el.style.opacity = k;
+        el.style.transform = `translateX(${way * (1 - k) * 46}px)`;
+      });
     });
-    const current = Math.round(position);
+
+    // lâminas: giram 90 graus, da esquerda para a direita
+    const moving = turn > 0 && turn < 1;
+    deck.classList.toggle("is-turning", moving);
+    if (moving) {
+      slats.forEach((slat, i) => {
+        const k = smooth(clamp(turn * 1.9 - (i / (SLATS - 1)) * 0.9));
+        const push = arc(k) * slatWidth * 1.5 - slatWidth / 2;
+        slat.style.transform = `translateZ(${push}px) rotateY(${-90 * (index + k)}deg)`;
+        slat.children[index].style.setProperty("--dark", (1 - Math.cos((k * Math.PI) / 2)).toFixed(3));
+        slat.children[index + 1].style.setProperty("--dark", (1 - Math.sin((k * Math.PI) / 2)).toFixed(3));
+      });
+    }
+    const front = turn >= 1 ? index + 1 : index;
+    if (front !== shown) {
+      const [image, size] = cover(shots[front], deck.offsetWidth, deck.offsetHeight);
+      flat.style.backgroundImage = image;
+      flat.style.backgroundSize = size;
+      shown = front;
+    }
+    const swing = arc(turn);
+    deck.style.transform =
+      `translate3d(0, ${(1 - enter) * 34}%, ${-swing * 240 - (1 - enter) * 500}px) ` +
+      `rotateX(${5 - eased[1] * 6 + (1 - enter) * 42}deg) rotateY(${-15 + eased[0] * 10 + swing * 24}deg)`;
+
+    phones.forEach((phone, i) => {
+      if (!phone) return;
+      const k = i === index ? 1 - smooth(clamp(turn / 0.4)) : i === index + 1 ? smooth(clamp((turn - 0.58) / 0.42)) : 0;
+      phone.style.opacity = clamp(k * 1.6);
+      phone.style.transform = `translate3d(${(1 - k) * 130}%, ${(1 - k) * 18}%, ${40 + k * 60}px) rotateY(${(1 - k) * -110}deg)`;
+    });
+
+    state.kick = swing;
+    const current = turn > 0.5 ? index + 1 : index;
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-current", i === current);
       tab.style.setProperty("--fill", clamp(raw - i).toFixed(3));
@@ -188,11 +307,38 @@
     return tints[current];
   }
 
+  // Telas pequenas: a imagem se monta em lâminas ao entrar
+  const strips = cards.map((card, n) => {
+    const box = document.createElement("div");
+    box.className = "strips";
+    box.setAttribute("aria-hidden", "true");
+    const parts = Array.from({ length: 6 }, (_, i) => {
+      const part = document.createElement("i");
+      part.style.backgroundImage = `url("${shots[n].src}")`;
+      part.style.backgroundPosition = `${i * 20}% 0`;
+      box.append(part);
+      return part;
+    });
+    shots[n].after(box);
+    return parts;
+  });
+
   function animateCards() {
     let best = null;
     cards.forEach((card, i) => {
       const r = card.getBoundingClientRect();
-      card.querySelector(".screen").style.setProperty("--in", smooth(clamp((innerHeight - r.top) / (innerHeight * 0.6))).toFixed(3));
+      if (r.top > innerHeight * 1.2 || r.bottom < -100) return;
+      const k = clamp((innerHeight * 0.96 - r.top) / (innerHeight * 0.62));
+      const screen = card.querySelector(".screen");
+      screen.style.setProperty("--in", smooth(k).toFixed(3));
+      screen.classList.toggle("is-building", k < 1);
+      if (k < 1) {
+        strips[i].forEach((part, j) => {
+          const own = smooth(clamp(k * 1.8 - (j / 5) * 0.8));
+          part.style.transform = `translateY(${(1 - own) * 40}%) rotateY(${(1 - own) * -95}deg)`;
+          part.style.opacity = clamp(own * 2);
+        });
+      }
       if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.3) best = tints[i];
     });
     return best;
@@ -259,6 +405,7 @@
     nav.classList.toggle("past-hero", scrollY > innerHeight * 0.45);
     animateWords();
     animateJobs();
+    state.kick = 0;
     const inside = projects.getBoundingClientRect();
     let goal = pinned ? animateProjects() : animateCards();
     if (!goal || inside.top > innerHeight * 0.5 || inside.bottom < innerHeight * 0.4) goal = HOME;

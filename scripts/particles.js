@@ -10,7 +10,7 @@
     attribute vec2 aLogo;
     attribute vec4 aRand;
     attribute float aLane;
-    uniform float uTime, uAspect, uFrom, uTo, uMix, uIntro, uDpr, uShift, uFlow, uSmall, uMid;
+    uniform float uTime, uAspect, uFrom, uTo, uMix, uIntro, uDpr, uShift, uFlow, uSmall, uMid, uKick;
     uniform vec2 uMouse;
     uniform vec3 uTint;
     varying vec3 vColor;
@@ -59,6 +59,8 @@
         float move = fract(gz - t * 0.012);
         float d = 0.45 + move * 3.2;
         float h = -0.62 + 0.15 * sin(gx * 1.7 + t * 0.7) * cos(move * 9.0 - t * 0.5);
+        // onda que sai do centro quando o projeto troca
+        h += uKick * 0.2 * sin(length(vec2(gx - 1.0, move * 4.0 - 1.0)) * 5.0 - uKick * 5.0 - t * 5.0);
         color = mix(uTint, vec3(1.0), 0.12);
         return vec4(gx / d, h / d - 0.20, 0.0, smoothstep(1.0, 0.75, move) * (1.0 - move * 0.6) * 0.85);
       }
@@ -192,7 +194,8 @@
         const gx = ((Math.floor(r1 * 70) / 69) * 2 - 1) * 3.4;
         const move = (((Math.floor(r2 * 40) / 39 - t * 0.012) % 1) + 1) % 1;
         const far = 0.45 + move * 3.2;
-        const h = -0.62 + 0.15 * Math.sin(gx * 1.7 + t * 0.7) * Math.cos(move * 9 - t * 0.5);
+        const h = -0.62 + 0.15 * Math.sin(gx * 1.7 + t * 0.7) * Math.cos(move * 9 - t * 0.5) +
+          s.kick * 0.2 * Math.sin(Math.hypot(gx - 1, move * 4 - 1) * 5 - s.kick * 5 - t * 5);
         return [gx / far, h / far - 0.2, smooth(1, 0.75, move) * (1 - move * 0.6), s.tint];
       }
       const x = ((((r1 + t * (0.012 + r3 * 0.03) - s.shift) % 1) + 1) % 1) * 2 - 1;
@@ -301,6 +304,7 @@
       gl.uniform1f(uniform("uFlow"), s.pointer);
       gl.uniform1f(uniform("uSmall"), w / h < 1 ? 1 : 0);
       gl.uniform1f(uniform("uMid"), s.mid);
+      gl.uniform1f(uniform("uKick"), s.kick);
       gl.uniform1f(uniform("uAlpha"), s.alpha);
       gl.uniform2f(uniform("uMouse"), s.mouse[0], s.mouse[1]);
       gl.uniform3f(uniform("uTint"), s.tint[0] / 255, s.tint[1] / 255, s.tint[2] / 255);
