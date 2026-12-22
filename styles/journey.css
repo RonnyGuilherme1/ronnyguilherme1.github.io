@@ -1,286 +1,233 @@
 .journey {
-  background: var(--mist);
-  padding-block: var(--space-section);
-}
-
-.journey-head {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 24px 64px;
+  padding: 14vh var(--side);
 }
 
 .journey-head p {
-  max-width: 54ch;
+  max-width: 52ch;
+  margin-top: 24px;
+  color: #c6cad1;
 }
 
-/* Antes de 2026: formação e trabalho */
-.base {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 56px;
-  padding-block: 24px;
-  border-block: 1px solid #bcc4d1;
-  color: var(--ink-soft);
-}
-
-.base strong {
-  display: block;
-  color: var(--ink);
-}
-
-/* 2026: duas linhas que correm juntas */
-.lanes {
-  --gutter: 232px;
-  margin-top: 72px;
-}
-
-.lanes-head,
-.months li {
-  display: grid;
-  grid-template-columns: 1fr var(--gutter) 1fr;
-}
-
-.lanes-head {
-  align-items: end;
-  padding-bottom: 20px;
-}
-
-.lanes-head h3 {
-  font-size: 1.5rem;
-  font-weight: 680;
-  letter-spacing: -0.012em;
-}
-
-.lanes-head p {
-  grid-column: 2;
-  text-align: center;
-  font-weight: 700;
-  font-stretch: 112%;
-}
-
-.lane-build {
-  text-align: right;
-  color: var(--build);
-}
-
-.lane-study {
-  color: var(--study-ink);
-}
-
-.months li {
-  position: relative;
-  padding-block: 20px;
-}
-
-/* As linhas são contínuas porque cada mês desenha o seu trecho */
-.months li::before,
-.months li::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 6px;
-}
-
-.months li::before {
-  left: calc(50% - var(--gutter) / 2 + 32px);
-  background: var(--build);
-}
-
-.months li::after {
-  right: calc(50% - var(--gutter) / 2 + 32px);
-  background: var(--study);
-}
-
-/* A linha de estudos na Rocketseat começa em junho */
-.months li:nth-child(-n + 3)::after {
-  display: none;
-}
-
-.months li:first-child::before,
-.months li:nth-child(4)::after {
-  top: 34px;
-}
-
-.months h4 {
-  grid-column: 2;
-  grid-row: 1;
-  text-align: center;
+.track h3 {
   font-size: 1rem;
-  font-weight: 600;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.track strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.6875rem;
+  font-weight: 560;
+  font-stretch: 118%;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
 
 .build,
 .study {
   position: relative;
-  grid-row: 1;
-  color: var(--ink-soft);
-}
-
-.build {
-  grid-column: 1;
-  justify-self: end;
-  max-width: 40ch;
-  text-align: right;
-}
-
-.study {
-  grid-column: 3;
-  max-width: 40ch;
-}
-
-.months strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1.1875rem;
-  line-height: 1.4;
+  color: #b4bac4;
+  line-height: 1.5;
 }
 
 .build::before,
 .study::before {
   content: "";
   position: absolute;
-  z-index: 1;
-  top: 4px;
-  width: 20px;
-  height: 20px;
-  border: 5px solid var(--build);
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  background: var(--paper);
-}
-
-.build::before {
-  right: -45px;
+  background: var(--build);
+  box-shadow: 0 0 22px 5px rgb(77 134 255 / 0.65);
 }
 
 .study::before {
-  left: -45px;
-  border-color: var(--study);
-}
-
-.is-now .build::before {
-  background: var(--build);
-}
-
-.is-now .study::before {
   background: var(--study);
-}
-
-/* O que ainda não aconteceu fica tracejado */
-.months .is-next::before {
-  background: repeating-linear-gradient(var(--build) 0 8px, transparent 8px 15px);
-}
-
-.months .is-next::after {
-  background: repeating-linear-gradient(var(--study) 0 8px, transparent 8px 15px);
+  box-shadow: 0 0 22px 5px rgb(243 245 248 / 0.45);
 }
 
 .is-next .build::before,
 .is-next .study::before {
-  background: var(--mist);
+  background: var(--bg);
+  border: 2px solid var(--build);
+  box-shadow: none;
 }
 
-@media (max-width: 860px) {
-  .journey-head,
-  .base {
-    grid-template-columns: 1fr;
-  }
+.is-next .study::before {
+  border-color: var(--study);
+}
 
-  .base {
-    gap: 20px;
-    margin-top: 36px;
-  }
+.lane-name {
+  font-weight: 560;
+  color: #86acff;
+}
 
-  .lanes {
-    margin-top: 48px;
-  }
+.lane-name-study {
+  color: var(--study);
+}
 
-  .lanes-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 24px;
-  }
+/* Coluna: celular e movimento reduzido */
+.journey:not(.is-wide) .lane-name {
+  display: inline-block;
+  margin: 40px 24px 0 0;
+}
 
-  .lanes-head p {
-    display: none;
-  }
+.journey:not(.is-wide) .track {
+  margin-top: 28px;
+}
 
-  .lanes-head h3 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 1.125rem;
-  }
+.journey:not(.is-wide) li {
+  position: relative;
+  padding: 0 0 36px 56px;
+}
 
-  .lanes-head h3::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--build);
-  }
+.journey:not(.is-wide) li::before,
+.journey:not(.is-wide) li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: var(--build);
+  box-shadow: 0 0 14px 1px rgb(77 134 255 / 0.7);
+}
 
-  .lanes-head .lane-study::before {
-    background: var(--study);
-  }
+.journey:not(.is-wide) li::after {
+  left: 26px;
+  background: var(--study);
+  box-shadow: 0 0 14px 1px rgb(243 245 248 / 0.4);
+}
 
-  .months li {
-    display: block;
-    padding: 0 0 28px 60px;
-  }
+.journey:not(.is-wide) .build,
+.journey:not(.is-wide) .study {
+  margin-top: 10px;
+}
 
-  .months li::before {
-    left: 7px;
-  }
+.journey:not(.is-wide) .build::before,
+.journey:not(.is-wide) .study::before {
+  top: 7px;
+  left: -55.5px;
+  z-index: 1;
+}
 
-  .months li::after {
-    right: auto;
-    left: 31px;
-  }
+.journey:not(.is-wide) .build + .study {
+  margin-top: 24px;
+}
 
-  .months li:first-child::before {
-    top: 40px;
-  }
+.journey:not(.is-wide) strong {
+  font-size: 1.4375rem;
+}
 
-  /* No celular a linha de estudos nasce no primeiro item dela */
-  .months li:nth-child(4)::after {
-    display: none;
-  }
+.journey:not(.is-wide) .study::before {
+  left: -35.5px;
+}
 
-  .months li:nth-child(4) .study::after {
-    content: "";
-    position: absolute;
-    top: 14px;
-    bottom: -28px;
-    left: -29px;
-    width: 6px;
-    background: var(--study);
-  }
+/* Linha horizontal: --lane é a distância das trilhas até o centro da tela */
+.is-wide {
+  --lane: 10vh;
+  padding: 0;
+}
 
-  .months h4 {
-    text-align: left;
-  }
+.is-wide .journey-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
 
-  .build,
-  .study {
-    justify-self: start;
-    max-width: none;
-    text-align: left;
-    margin-top: 4px;
-  }
+.is-wide .journey-head {
+  position: absolute;
+  inset: 92px var(--side) auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
 
-  .build + .study {
-    margin-top: 16px;
-  }
+.is-wide .journey-head h2 {
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+}
 
-  .months .build::before {
-    right: auto;
-    left: -60px;
-  }
+.is-wide .journey-head p {
+  margin-top: 2px;
+}
 
-  .study::before {
-    left: -36px;
-  }
+.is-wide .lane-name {
+  position: absolute;
+  left: var(--side);
+  z-index: 2;
+  top: calc(50% - var(--lane) + 14px);
+}
+
+.is-wide .lane-name-study {
+  top: auto;
+  bottom: calc(50% - var(--lane) + 14px);
+}
+
+.is-wide .track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  padding-inline: 24vw 34vw;
+  will-change: transform;
+}
+
+.is-wide li {
+  position: relative;
+  flex: none;
+  width: clamp(300px, 25vw, 400px);
+  transition: opacity 0.6s;
+}
+
+.is-wide li h3 {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.is-wide .build,
+.is-wide .study {
+  position: absolute;
+  width: calc(100% - 44px);
+  transition: transform 0.9s var(--out), opacity 0.6s;
+}
+
+.is-wide .build {
+  bottom: calc(50% + var(--lane) + 34px);
+}
+
+.is-wide .study {
+  top: calc(50% + var(--lane) + 34px);
+}
+
+.is-wide .build::before {
+  bottom: -40.5px;
+}
+
+.is-wide .study::before {
+  top: -40.5px;
+}
+
+.is-wide li:not(.lit) .build {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.is-wide li:not(.lit) .study {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.is-wide li:not(.lit) h3 {
+  opacity: 0.4;
+}
+
+.is-now h3 {
+  color: var(--text);
 }

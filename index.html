@@ -8,416 +8,287 @@
       name="description"
       content="Portfólio de Ronny Guilherme, de Caruaru (PE): sistemas web para igrejas, condomínios, finanças e suporte técnico, e a trajetória de estudos em desenvolvimento full-stack."
     />
-    <meta name="theme-color" content="#a3adbb" />
+    <meta name="theme-color" content="#0c0d0f" />
     <link rel="canonical" href="https://ronnyguilherme1.github.io/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://ronnyguilherme1.github.io/" />
     <meta property="og:title" content="Ronny Guilherme | Desenvolvedor full-stack em formação" />
-    <meta
-      property="og:description"
-      content="Sistemas web no ar, projetos em andamento e a trajetória de estudos na Rocketseat."
-    />
+    <meta property="og:description" content="Sistemas web no ar, projetos em andamento e a trajetória de estudos na Rocketseat." />
     <meta property="og:image" content="https://ronnyguilherme1.github.io/assets/img/compartilhar.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="scripts/particles.js" defer></script>
+    <script src="scripts/main.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <canvas id="field" aria-hidden="true"></canvas>
 
-    <!-- Topo: menu + apresentação -->
-    <header class="hero">
-      <nav class="nav container" aria-label="Principal">
-        <a class="nav-name" href="#topo" id="topo">Ronny Guilherme</a>
-        <ul>
-          <li><a href="#agora">Agora</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#percurso">Percurso</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
+    <header class="nav">
+      <a class="nav-me" href="#topo">
+        <img src="assets/img/avatar.webp" width="40" height="40" alt="" />
+        Ronny Guilherme
+      </a>
+      <nav aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#percurso">Percurso</a>
+        <a href="#contato">Contato</a>
       </nav>
+    </header>
 
-      <div class="hero-body container">
+    <main id="conteudo">
+      <section class="hero" id="topo" data-shape="logo">
         <div class="hero-text">
-          <h1>Desenvolvedor <span class="nowrap">full-stack</span> em formação, com sistemas no ar</h1>
+          <h1>
+            <span class="line"><span>Desenvolvedor</span></span>
+            <span class="line"><span>full-stack</span></span>
+            <span class="line"><span>em formação</span></span>
+          </h1>
           <p>
-            Sou o Ronny, de Caruaru, Pernambuco. Trabalho com suporte técnico,
-            estudo programação na Rocketseat e construo sistemas para quem
-            ainda resolve a rotina em planilha e papel.
+            Aprendo a base na Rocketseat e coloco meus próprios sistemas no ar,
+            de Caruaru, Pernambuco.
           </p>
           <div class="hero-actions">
             <a class="button" href="#projetos">Ver projetos</a>
             <a class="button button-line" href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">GitHub</a>
-            <a class="button button-line" href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
-        </div>
-      </div>
-      <img
-        class="hero-photo"
-        src="assets/img/ronny.webp"
-        width="1000"
-        height="1250"
-        alt="Foto de Ronny Guilherme, de óculos e camiseta azul-marinho"
-      />
-    </header>
-
-    <main id="conteudo">
-      <!-- Momento atual -->
-      <section id="agora" class="now">
-        <div class="container">
-          <div class="now-head">
-            <h2>Onde estou agora</h2>
-            <p>Atualizado em dezembro de 2026</p>
-          </div>
-          <dl class="now-list">
-            <div class="now-item now-work">
-              <dt>Trabalhando</dt>
-              <dd>
-                <strong>Suporte técnico na Conecta Ponto e Acesso</strong>
-                Atendo empresas que usam o sistema de ponto Secullum e
-                desenvolvo ferramentas internas para a equipe.
-              </dd>
-            </div>
-            <div class="now-item now-build">
-              <dt>Produzindo</dt>
-              <dd>
-                <strong>Selavium, Condomiva e Contreza</strong>
-                Três produtos que mantenho sob a marca
-                <a href="https://arcaron-site.onrender.com/" target="_blank" rel="noopener">Arcaron</a>.
-                O Condomiva está na fase final antes do lançamento.
-              </dd>
-            </div>
-            <div class="now-item now-study">
-              <dt>Estudando</dt>
-              <dd>
-                <strong>Full-stack na Rocketseat, etapa de JavaScript</strong>
-                Passei por HTML, CSS, Flexbox, Grid e responsividade.
-                TypeScript e React são os próximos.
-              </dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <!-- Projetos -->
-      <section id="projetos" class="projects">
-        <div class="container">
-          <h2>Projetos</h2>
+      <!-- As palavras acendem com a rolagem -->
+      <section class="now" id="agora" data-shape="ribbon">
+        <div class="now-stick">
+          <h2 class="sr-only">Onde estou agora</h2>
+          <p class="now-text" data-words>
+            Trabalho com suporte técnico na Conecta Ponto e Acesso. Estudo
+            full-stack na Rocketseat, hoje na etapa de JavaScript. E desenvolvo
+            três produtos meus: Contreza, Selavium e Condomiva.
+          </p>
+          <p class="now-note">
+            Dezembro de 2026. Os produtos levam a marca
+            <a href="https://arcaron-site.onrender.com/" target="_blank" rel="noopener">Arcaron</a>.
+          </p>
+        </div>
+      </section>
 
-          <article class="project project-wide">
-            <div class="shot shot-selavium">
-              <img
-                class="shot-screen"
-                src="assets/img/selavium-painel.webp"
-                width="1600"
-                height="1000"
-                loading="lazy"
-                alt="Painel do Selavium com membros ativos, campanhas, avisos e aniversariantes do mês"
-              />
-              <img
-                class="shot-phone"
-                src="assets/img/selavium-app.webp"
-                width="420"
-                height="909"
-                loading="lazy"
-                alt="Portal do membro do Selavium no celular, com agenda e mural de avisos"
-              />
-            </div>
+      <!-- Projetos: fixos na tela, trocam com a rolagem -->
+      <section class="projects" id="projetos" data-shape="floor">
+        <div class="projects-stick">
+          <h2 class="sr-only">Projetos</h2>
+
+          <article class="project" data-tint="67,214,160">
             <div class="project-text">
-              <div>
-                <h3>Selavium</h3>
-                <p class="project-status">Gestão para igrejas, no ar em beta</p>
-              </div>
-              <div>
-                <p>
-                  Começou como Igreja-ERP e hoje reúne membros, tesouraria,
-                  campanhas e avisos em um só lugar. Cada igreja tem seus dados
-                  separados, e os membros acompanham tudo por um portal próprio
-                  no celular.
-                </p>
-                <ul class="tech" aria-label="Tecnologias">
-                  <li>TypeScript</li>
-                  <li>Next.js</li>
-                  <li>NestJS</li>
-                  <li>Prisma</li>
-                  <li>PostgreSQL</li>
-                  <li>React Native</li>
-                </ul>
-                <a class="link" href="https://selavium.com.br" target="_blank" rel="noopener">Visitar selavium.com.br</a>
-              </div>
+              <h3>Contreza</h3>
+              <p class="project-status">Finanças pessoais, no ar</p>
+              <p>
+                Organiza receitas, despesas e orçamento por categoria, projeta o
+                caixa dos próximos meses e exporta relatórios. É o antigo
+                Controle Financeiro.
+              </p>
+              <p class="project-tech">Python, Flask, React, TypeScript, PostgreSQL</p>
+              <a class="button button-line" href="https://controle-financeiro-uiri.onrender.com" target="_blank" rel="noopener">Abrir o Contreza</a>
+            </div>
+            <div class="screen">
+              <img src="assets/img/contreza-site.webp" width="1380" height="862" alt="Página inicial do Contreza com uma prévia do orçamento mensal" />
             </div>
           </article>
 
-          <div class="project-pair">
-            <article class="project">
-              <div class="shot shot-contreza">
-                <img
-                  class="shot-screen"
-                  src="assets/img/contreza-site.webp"
-                  width="1380"
-                  height="862"
-                  loading="lazy"
-                  alt="Página inicial do Contreza com uma prévia do orçamento mensal"
-                />
-              </div>
-              <div class="project-text">
-                <div>
-                  <h3>Contreza</h3>
-                  <p class="project-status">Finanças pessoais, no ar</p>
-                </div>
-                <div>
-                  <p>
-                    É o antigo Controle Financeiro. Organiza receitas, despesas
-                    e orçamento por categoria, projeta o caixa dos próximos
-                    meses e exporta relatórios em PDF e Excel.
-                  </p>
-                  <ul class="tech" aria-label="Tecnologias">
-                    <li>Python</li>
-                    <li>Flask</li>
-                    <li>React</li>
-                    <li>TypeScript</li>
-                    <li>PostgreSQL</li>
-                  </ul>
-                  <a class="link" href="https://controle-financeiro-uiri.onrender.com" target="_blank" rel="noopener">Visitar o Contreza</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project">
-              <div class="shot shot-condomiva">
-                <img
-                  class="shot-screen"
-                  src="assets/img/condomiva-painel.webp"
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  alt="Tela financeira do Condomiva com receitas, despesas e evolução do saldo"
-                />
-              </div>
-              <div class="project-text">
-                <div>
-                  <h3>Condomiva</h3>
-                  <p class="project-status">Gestão de condomínios, em fase final</p>
-                </div>
-                <div>
-                  <p>
-                    Liga moradores, síndico e portaria no mesmo sistema:
-                    chamados, encomendas, reservas de espaços, assembleias e
-                    prestação de contas.
-                  </p>
-                  <ul class="tech" aria-label="Tecnologias">
-                    <li>TypeScript</li>
-                    <li>Next.js</li>
-                    <li>React</li>
-                    <li>Tailwind CSS</li>
-                    <li>PostgreSQL</li>
-                  </ul>
-                  <a class="link" href="https://condomiva.onrender.com" target="_blank" rel="noopener">Visitar o Condomiva</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <article class="project project-row">
-            <div class="shot shot-conecta">
-              <img
-                class="shot-screen"
-                src="assets/img/conecta-estoque.webp"
-                width="1600"
-                height="894"
-                loading="lazy"
-                alt="Tela de operação da primeira versão, com unidades em estoque e movimentações recentes"
-              />
+          <article class="project" data-tint="226,176,92">
+            <div class="project-text">
+              <h3>Selavium</h3>
+              <p class="project-status">Gestão para igrejas, no ar em beta</p>
+              <p>
+                Membros, tesouraria, campanhas e avisos em um só lugar, com um
+                portal no celular para quem frequenta. Começou como Igreja-ERP.
+              </p>
+              <p class="project-tech">TypeScript, Next.js, NestJS, Prisma, PostgreSQL, React Native</p>
+              <a class="button button-line" href="https://selavium.com.br" target="_blank" rel="noopener">Abrir o Selavium</a>
             </div>
+            <div class="screen">
+              <img src="assets/img/selavium-painel.webp" width="1600" height="1000" alt="Painel do Selavium com membros ativos, campanhas, avisos e aniversariantes" />
+              <img class="screen-phone" src="assets/img/selavium-app.webp" width="420" height="909" alt="Portal do membro do Selavium no celular" />
+            </div>
+          </article>
+
+          <article class="project" data-tint="45,190,178">
+            <div class="project-text">
+              <h3>Condomiva</h3>
+              <p class="project-status">Gestão de condomínios, em fase final</p>
+              <p>
+                Liga moradores, síndico e portaria no mesmo sistema: chamados,
+                encomendas, reservas, assembleias e prestação de contas.
+              </p>
+              <p class="project-tech">TypeScript, Next.js, React, Tailwind CSS, PostgreSQL</p>
+              <a class="button button-line" href="https://condomiva.onrender.com" target="_blank" rel="noopener">Abrir o Condomiva</a>
+            </div>
+            <div class="screen">
+              <img src="assets/img/condomiva-painel.webp" width="1600" height="1000" alt="Tela financeira do Condomiva com receitas, despesas e evolução do saldo" />
+            </div>
+          </article>
+
+          <article class="project" data-tint="92,150,255">
             <div class="project-text">
               <h3>Conecta Suporte</h3>
-              <p class="project-status">Sistema interno, em uso na equipe de suporte</p>
+              <p class="project-status">Sistema interno, em uso na equipe</p>
               <p>
-                Nasceu como um controle de estoque de peças em Flask, que é a
-                tela mostrada aqui. Foi reescrito para cuidar também das filas
-                de treinamento e manutenção, com acesso definido por perfil.
+                Nasceu como controle de estoque em Flask, a tela mostrada aqui.
+                Foi reescrito e hoje cuida também das filas de treinamento e
+                manutenção.
               </p>
-              <ul class="tech" aria-label="Tecnologias">
-                <li>TypeScript</li>
-                <li>Next.js</li>
-                <li>NestJS</li>
-                <li>Prisma</li>
-                <li>PostgreSQL</li>
-              </ul>
+              <p class="project-tech">TypeScript, Next.js, NestJS, Prisma, PostgreSQL</p>
+            </div>
+            <div class="screen">
+              <img src="assets/img/conecta-estoque.webp" width="1600" height="894" alt="Primeira versão do sistema, com unidades em estoque e movimentações recentes" />
             </div>
           </article>
+
+          <div class="projects-index" aria-label="Ir para o projeto" role="group">
+            <button type="button">Contreza</button>
+            <button type="button">Selavium</button>
+            <button type="button">Condomiva</button>
+            <button type="button">Conecta Suporte</button>
+          </div>
         </div>
       </section>
 
-      <!-- Percurso: duas linhas em paralelo -->
-      <section id="percurso" class="journey">
-        <div class="container">
+      <!-- Percurso: a rolagem anda no tempo -->
+      <section class="journey" id="percurso" data-shape="lanes">
+        <div class="journey-stick">
           <div class="journey-head">
-            <h2>Meu percurso no desenvolvimento</h2>
+            <h2>Meu percurso</h2>
             <p>
-              Aprendo a base e entrego produto ao mesmo tempo. Nos sistemas,
-              desenvolvo com apoio de IA. Nos estudos, volto aos fundamentos
-              para entender cada parte do que coloco no ar.
+              Produzo e estudo ao mesmo tempo. Nos sistemas, desenvolvo com
+              apoio de IA. Nos estudos, volto aos fundamentos para entender cada
+              parte do que coloco no ar.
             </p>
           </div>
+          <p class="lane-name lane-name-build">O que produzo</p>
+          <p class="lane-name lane-name-study">O que estudo</p>
 
-          <ol class="base">
+          <ol class="track">
             <li>
-              <strong>Técnico em Desenvolvimento de Sistemas</strong>
-              ETE Ministro Fernando Lyra
+              <h3>Antes de 2026</h3>
+              <div class="build">
+                <strong>Suporte técnico</strong>
+                Na Conecta Ponto e Acesso, desde 2025.
+              </div>
+              <div class="study">
+                <strong>Formação técnica</strong>
+                Desenvolvimento de Sistemas na ETE Ministro Fernando Lyra e ADS
+                na FAMEESP, até o 2º período.
+              </div>
             </li>
             <li>
-              <strong>Análise e Desenvolvimento de Sistemas</strong>
-              FAMEESP, cursado até o 2º período
+              <h3>Janeiro</h3>
+              <div class="build">
+                <strong>Controle Financeiro</strong>
+                Primeira versão publicada, em Python com Flask.
+              </div>
             </li>
             <li>
-              <strong>Suporte técnico, desde 2025</strong>
-              Conecta Ponto e Acesso
+              <h3>Março</h3>
+              <div class="build">
+                <strong>Igreja-ERP</strong>
+                Começa o sistema que viraria o Selavium.
+              </div>
+            </li>
+            <li>
+              <h3>Abril</h3>
+              <div class="build">
+                <strong>Condomiva</strong>
+                Início do projeto, já em Next.js e TypeScript.
+              </div>
+            </li>
+            <li>
+              <h3>Junho</h3>
+              <div class="build">
+                <strong>Primeiro portfólio</strong>
+                A versão anterior deste site, em HTML e CSS.
+              </div>
+              <div class="study">
+                <strong>Rocketseat</strong>
+                Travelgram e Portal de notícias, para praticar Flexbox e Grid.
+              </div>
+            </li>
+            <li>
+              <h3>Agosto</h3>
+              <div class="study">
+                <strong>CSS responsivo</strong>
+                Media queries, funções e transformações.
+              </div>
+            </li>
+            <li>
+              <h3>Setembro</h3>
+              <div class="build">
+                <strong>Conecta Suporte</strong>
+                O controle de estoque é reescrito com NestJS e Next.js.
+              </div>
+            </li>
+            <li>
+              <h3>Outubro</h3>
+              <div class="build">
+                <strong>Selavium</strong>
+                O Igreja-ERP ganha nome e marca. O financeiro começa a migrar
+                para React.
+              </div>
+            </li>
+            <li class="is-now">
+              <h3>Dezembro, agora</h3>
+              <div class="build">
+                <strong>Contreza</strong>
+                Novo nome do financeiro, com app Android e assistente de IA.
+              </div>
+              <div class="study">
+                <strong>JavaScript</strong>
+                Conversor de moedas, o projeto em que estou.
+              </div>
+            </li>
+            <li class="is-next">
+              <h3>A seguir</h3>
+              <div class="build">
+                <strong>Lançar o Condomiva</strong>
+              </div>
+              <div class="study">
+                <strong>TypeScript e React</strong>
+              </div>
             </li>
           </ol>
-
-          <div class="lanes">
-            <div class="lanes-head">
-              <h3 class="lane-build">O que produzi</h3>
-              <p>2026</p>
-              <h3 class="lane-study">O que estudei</h3>
-            </div>
-
-            <ol class="months">
-              <li>
-                <h4>Janeiro</h4>
-                <div class="build">
-                  <strong>Controle Financeiro</strong>
-                  Primeira versão publicada, em Python com Flask.
-                </div>
-              </li>
-              <li>
-                <h4>Março</h4>
-                <div class="build">
-                  <strong>Igreja-ERP</strong>
-                  Primeira versão do sistema que viraria o Selavium.
-                </div>
-              </li>
-              <li>
-                <h4>Abril</h4>
-                <div class="build">
-                  <strong>Condomiva</strong>
-                  Início do projeto, já em Next.js e TypeScript.
-                </div>
-              </li>
-              <li>
-                <h4>Junho</h4>
-                <div class="build">
-                  <strong>Primeiro portfólio</strong>
-                  A versão anterior deste site, em HTML e CSS.
-                </div>
-                <div class="study">
-                  <strong>Travelgram e Portal de notícias</strong>
-                  Projetos da trilha para praticar Flexbox e Grid.
-                </div>
-              </li>
-              <li>
-                <h4>Agosto</h4>
-                <div class="study">
-                  <strong>Responsividade e funções do CSS</strong>
-                  Media queries, transformações e layouts para celular.
-                </div>
-              </li>
-              <li>
-                <h4>Setembro</h4>
-                <div class="build">
-                  <strong>Conecta Suporte</strong>
-                  Reescrita do controle de estoque com NestJS e Next.js.
-                </div>
-              </li>
-              <li>
-                <h4>Outubro</h4>
-                <div class="build">
-                  <strong>Selavium e as telas em React</strong>
-                  O Igreja-ERP ganha nome e marca. O financeiro começa a trocar
-                  as telas antigas por React e TypeScript.
-                </div>
-              </li>
-              <li class="is-now">
-                <h4>Dezembro</h4>
-                <div class="build">
-                  <strong>Contreza</strong>
-                  Novo nome do financeiro, com aplicativo Android e assistente
-                  de IA.
-                </div>
-                <div class="study">
-                  <strong>JavaScript</strong>
-                  Conversor de moedas, o projeto em que estou agora.
-                </div>
-              </li>
-              <li class="is-next">
-                <h4>A seguir</h4>
-                <div class="build">
-                  <strong>Lançar o Condomiva</strong>
-                </div>
-                <div class="study">
-                  <strong>TypeScript e React na trilha</strong>
-                </div>
-              </li>
-            </ol>
-          </div>
         </div>
       </section>
 
-      <!-- Serviços -->
-      <section id="servicos" class="services">
-        <div class="container">
-          <h2>Como posso ajudar o seu negócio</h2>
-          <dl>
-            <div>
-              <dt>Sites e aplicativos</dt>
-              <dd>
-                Telas claras, que funcionam no computador e no celular.
-                <span>React, Next.js, React Native, HTML e CSS</span>
-              </dd>
-            </div>
-            <div>
-              <dt>APIs e banco de dados</dt>
-              <dd>
-                Cadastros, permissões, relatórios e integrações do sistema.
-                <span>Python, Flask, NestJS, Prisma e PostgreSQL</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Publicação e manutenção</dt>
-              <dd>
-                Colocar no ar, acompanhar e corrigir o que aparecer.
-                <span>Render, Neon, GitHub e GitHub Actions</span>
-              </dd>
-            </div>
-          </dl>
-        </div>
+      <section class="services" id="servicos" data-shape="ribbon">
+        <h2>Como posso ajudar</h2>
+        <ul>
+          <li>
+            <h3>Sites e aplicativos</h3>
+            <p>Telas claras, no computador e no celular. React, Next.js e React Native.</p>
+          </li>
+          <li>
+            <h3>APIs e banco de dados</h3>
+            <p>Cadastros, permissões, relatórios e integrações. Flask, NestJS e PostgreSQL.</p>
+          </li>
+          <li>
+            <h3>Publicação e manutenção</h3>
+            <p>Colocar no ar, acompanhar e corrigir. Render, Neon e GitHub Actions.</p>
+          </li>
+        </ul>
       </section>
     </main>
 
-    <!-- Contato -->
-    <footer id="contato" class="contact">
-      <div class="container">
-        <h2>Gostou do meu trabalho? Vamos conversar.</h2>
-        <a class="contact-mail" href="mailto:ronnyguilherme.silva@outlook.com">ronnyguilherme.silva@outlook.com</a>
-        <ul>
-          <li>
-            <a href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">
-              <span class="icon icon-linkedin" aria-hidden="true"></span>LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">
-              <span class="icon icon-github" aria-hidden="true"></span>GitHub
-            </a>
-          </li>
-        </ul>
-        <p>Ronny Guilherme, Caruaru, PE. 2026.</p>
-      </div>
+    <footer class="contact" id="contato" data-shape="logo">
+      <h2>Vamos conversar</h2>
+      <a class="contact-mail" href="mailto:ronnyguilherme.silva@outlook.com">ronnyguilherme.silva@outlook.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <p>Ronny Guilherme, 2026</p>
     </footer>
   </body>
 </html>

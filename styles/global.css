@@ -15,31 +15,35 @@
 }
 
 :root {
-  /* Cores tiradas da foto: camiseta (ink) e fundo do estúdio (steel) */
-  --ink: #14203a;
-  --ink-soft: #47536c;
-  --steel: #a3adbb;
-  --mist: #eaedf2;
-  --paper: #ffffff;
-  --line: #cfd5df;
-
-  /* As duas linhas do percurso */
-  --build: #2348c7;
-  --study: #f2a900;
-  --study-ink: #7d5300;
-
-  --space-section: clamp(72px, 10vw, 136px);
+  --bg: #0c0d0f;
+  --text: #eef0f3;
+  --soft: #a2a8b2;
+  --line: #2a2d33;
+  --build: #4d86ff; /* azul do ícone */
+  --study: #f3f5f8;
+  --tint: 77, 134, 255; /* muda com o projeto na tela */
+  --side: clamp(20px, 5vw, 80px);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
   font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+#field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }
 
 img {
@@ -55,51 +59,49 @@ ol {
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 3px solid var(--build);
-  outline-offset: 3px;
-  border-radius: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
 h1,
 h2,
 h3 {
-  font-stretch: 112%;
-  text-wrap: balance;
+  font-stretch: 125%;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-  font-weight: 680;
-  line-height: 1.1;
-  letter-spacing: -0.022em;
+  font-size: clamp(2.1rem, 5vw, 4.25rem);
 }
 
-p,
-dd {
+p {
   text-wrap: pretty;
 }
 
-.container {
-  width: min(100% - 40px, 1200px);
-  margin-inline: auto;
+:focus-visible {
+  outline: 2px solid var(--build);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
-.nowrap {
-  white-space: nowrap;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .skip {
-  position: absolute;
+  position: fixed;
   left: 20px;
   top: -80px;
-  z-index: 10;
+  z-index: 20;
   padding: 10px 16px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--bg);
 }
 
 .skip:focus {
@@ -108,40 +110,84 @@ dd {
 
 .button {
   display: inline-block;
-  padding: 13px 22px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+  padding: 13px 24px;
+  border: 1px solid var(--text);
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 560;
   line-height: 1.3;
   text-decoration: none;
-}
-
-.button:hover {
-  background: var(--build);
-  border-color: var(--build);
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .button-line {
-  background: transparent;
-  color: var(--ink);
+  background: rgb(12 13 15 / 0.5);
+  border-color: #565b65;
+  color: var(--text);
 }
 
-.button-line:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+.button:hover {
+  background: rgb(var(--tint));
+  border-color: rgb(var(--tint));
+  color: #08090a;
+  box-shadow: 0 0 44px rgba(var(--tint), 0.5);
 }
 
-.link {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--build);
+/* Menu */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--side);
+  background: linear-gradient(var(--bg), rgb(12 13 15 / 0));
 }
 
-.link:hover {
-  color: var(--ink);
+.nav a {
+  text-decoration: none;
+}
+
+.nav-me {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 560;
+}
+
+.nav-me img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 36px);
+}
+
+.nav nav a {
+  padding-block: 8px;
+  color: var(--soft);
+  transition: color 0.2s;
+}
+
+.nav nav a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .nav-me {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .nav nav a {
+    font-size: 0.9375rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
