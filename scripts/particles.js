@@ -32,8 +32,8 @@
         float x = p.x * cos(turn) + depth * sin(turn);
         float z = -p.x * sin(turn) + depth * cos(turn);
         float k = 1.0 / (1.0 - z * 0.45);
-        float size = mix(0.58, 0.33, uSmall);
-        vec2 at = mix(vec2(uAspect * 0.59, 0.18), vec2(0.0, 0.47), uSmall);
+        float size = mix(0.58, 0.29, uSmall);
+        vec2 at = mix(vec2(uAspect * 0.59, 0.18), vec2(0.0, 0.55), uSmall);
         vec2 q = vec2(x, p.y) * k * size + at;
         // algumas partículas orbitam soltas
         float loose = step(0.86, aRand.w);

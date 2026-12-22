@@ -145,7 +145,7 @@ p {
   justify-content: space-between;
   gap: 16px;
   padding: 18px var(--side);
-  background: linear-gradient(var(--bg), rgb(12 13 15 / 0));
+  background: linear-gradient(var(--bg) 62%, rgb(12 13 15 / 0));
 }
 
 .nav a {
@@ -198,7 +198,7 @@ p {
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 379px) {
   .nav-me {
     display: none;
   }

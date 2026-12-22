@@ -82,7 +82,57 @@
       }),
     { rootMargin: "0px 0px -12% 0px" }
   );
-  $$(".services li, .chat > div").forEach((li) => seen.observe(li));
+  $$(".services li").forEach((li) => seen.observe(li));
+
+  // Mapa: cada área ligada ao centro por um cabo com luz
+  const map = $(".map");
+  const areas = [...map.querySelectorAll("button")];
+  const svg = map.querySelector("svg");
+  const wires = areas.map((button, i) => {
+    const x = parseFloat(button.style.getPropertyValue("--x"));
+    const y = parseFloat(button.style.getPropertyValue("--y"));
+    return ["", "pulse"].map((kind) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M50 50 C ${50 + (x - 50) * 0.75} 50, ${x} ${50 + (y - 50) * 0.35}, ${x} ${y}`);
+      path.setAttribute("pathLength", "1");
+      if (kind) path.classList.add(kind);
+      path.style.setProperty("--wait", `${i * -0.7}s`);
+      svg.append(path);
+      return path;
+    });
+  });
+  let area = 0;
+  let chosen = false;
+  let mapVisible = false;
+  function showArea(n) {
+    area = n;
+    areas.forEach((button, i) => {
+      button.setAttribute("aria-pressed", i === n);
+      wires[i].forEach((w) => w.classList.toggle("is-on", i === n));
+      document.getElementById(button.dataset.topic).classList.toggle("is-on", i === n);
+    });
+  }
+  showArea(0);
+  areas.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      chosen = true;
+      showArea(i);
+    })
+  );
+  new IntersectionObserver((e) => (mapVisible = e[0].isIntersecting), { threshold: 0.4 }).observe(map);
+  // passa sozinho até a pessoa escolher uma área
+  setInterval(() => {
+    if (!chosen && mapVisible && !calm.matches && !map.matches(":hover")) showArea((area + 1) % areas.length);
+  }, 4200);
+
+  const jobs = $(".jobs ol");
+  const jobItems = [...jobs.children];
+  function animateJobs() {
+    const r = jobs.getBoundingClientRect();
+    const line = innerHeight * 0.68;
+    jobs.style.setProperty("--done", clamp((line - r.top) / r.height).toFixed(4));
+    jobItems.forEach((li) => li.classList.toggle("lit", li.getBoundingClientRect().top < line));
+  }
 
   const mouse = [0, 0];
   const eased = [0, 0];
@@ -170,7 +220,7 @@
     state.from = name(Math.max(0, i - 1));
     state.mix = i === 0 ? 1 : clamp((innerHeight - top) / (innerHeight * 0.95));
     const quiet = pinned ? 1 : 0.6;
-    const level = (n) => ALPHA[name(n)] * (n === 0 || n === sections.length - 1 ? 1 : quiet);
+    const level = (n) => (sections[n].dataset.alpha ? +sections[n].dataset.alpha : ALPHA[name(n)]) * (n === 0 || n === sections.length - 1 ? 1 : quiet);
     state.alpha = level(Math.max(0, i - 1)) * (1 - state.mix) + level(i) * state.mix;
   }
 
@@ -189,6 +239,7 @@
 
   if (calm.matches) {
     // Sem movimento: o logo aparece parado só no topo
+    jobItems.forEach((li) => li.classList.add("lit"));
     canvas.style.position = "absolute";
     canvas.style.height = "100vh";
     state.mix = state.intro = 1;
@@ -207,6 +258,7 @@
 
     nav.classList.toggle("past-hero", scrollY > innerHeight * 0.45);
     animateWords();
+    animateJobs();
     const inside = projects.getBoundingClientRect();
     let goal = pinned ? animateProjects() : animateCards();
     if (!goal || inside.top > innerHeight * 0.5 || inside.bottom < innerHeight * 0.4) goal = HOME;

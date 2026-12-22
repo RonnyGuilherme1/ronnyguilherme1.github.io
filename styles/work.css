@@ -1,0 +1,294 @@
+.work {
+  padding: 16vh var(--side) 10vh;
+  overflow-x: clip;
+}
+
+/* Mapa do que eu resolvo */
+.solve {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 24px 56px;
+}
+
+.topics {
+  display: grid;
+  margin-top: 44px;
+}
+
+.topic h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.topic p {
+  max-width: 38ch;
+  margin-top: 16px;
+  font-size: 1.1875rem;
+  color: #c6cad1;
+}
+
+/* Com script: um assunto por vez, todos no mesmo lugar */
+.js .topic {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
+}
+
+.js .topic.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s 0.2s, transform 0.8s 0.2s var(--out);
+}
+
+html:not(.js) .topics {
+  gap: 32px;
+}
+
+html:not(.js) .map {
+  display: none;
+}
+
+.map {
+  position: relative;
+  height: clamp(420px, 66vh, 620px);
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map path {
+  fill: none;
+  stroke: #3a3f49;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.4s;
+}
+
+.map path.is-on {
+  stroke: var(--build);
+}
+
+/* Pulso de luz que anda pelo cabo */
+.map path.pulse {
+  stroke: #9dc0ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 1.2;
+  stroke-dashoffset: 1.27;
+  opacity: 0.55;
+  animation: pulse 3s linear infinite;
+  animation-delay: var(--wait);
+}
+
+.map path.pulse.is-on {
+  opacity: 1;
+  animation-duration: 1.3s;
+}
+
+@keyframes pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.map img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--build), 0 0 80px rgb(77 134 255 / 0.55);
+}
+
+.map button {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  padding: 14px 24px;
+  border: 1px solid #4a505c;
+  border-radius: 99px;
+  background: #15171b;
+  color: var(--text);
+  font: inherit;
+  font-weight: 560;
+  font-stretch: 110%;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.5s var(--out);
+}
+
+.map button:hover {
+  border-color: #86acff;
+}
+
+.map button[aria-pressed="true"] {
+  border-color: var(--build);
+  background: #2457d6;
+  box-shadow: 0 0 60px rgb(77 134 255 / 0.6);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Empregos: uma linha de luz desce com a rolagem */
+.jobs {
+  margin-top: 20vh;
+}
+
+.jobs ol {
+  position: relative;
+  margin-top: 56px;
+  padding-left: 48px;
+}
+
+.jobs ol::before,
+.jobs ol::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 6px;
+  width: 2px;
+  background: #2e323a;
+}
+
+.jobs ol::after {
+  background: linear-gradient(var(--build), #a9c6ff);
+  box-shadow: 0 0 18px 2px rgb(77 134 255 / 0.7);
+  transform: scaleY(var(--done, 1));
+  transform-origin: top;
+}
+
+.jobs li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 8px 32px;
+  padding-bottom: 72px;
+}
+
+.jobs li:last-child {
+  padding-bottom: 0;
+}
+
+.jobs li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: -48px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #59606d;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.jobs li.lit::before {
+  border-color: #a9c6ff;
+  background: var(--build);
+  box-shadow: 0 0 24px 6px rgb(77 134 255 / 0.6);
+}
+
+.job-time {
+  padding-top: 2px;
+  color: var(--soft);
+}
+
+.jobs h3 {
+  font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+}
+
+.job-role {
+  margin-top: 12px;
+  font-size: 1.1875rem;
+  font-weight: 560;
+  color: #86acff;
+}
+
+.job-role + p {
+  max-width: 58ch;
+  margin-top: 12px;
+  color: #c6cad1;
+}
+
+.motion .jobs li > * {
+  transition: opacity 0.7s, transform 1s var(--out);
+}
+
+.motion .jobs li:not(.lit) > * {
+  opacity: 0.18;
+  transform: translateX(36px);
+}
+
+.jobs .button {
+  margin: 56px 0 0 48px;
+}
+
+@media (max-width: 860px) {
+  .solve {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solve-text {
+    display: contents;
+  }
+
+  .solve h2 {
+    order: -1;
+  }
+
+  .map {
+    order: 0;
+    height: 400px;
+  }
+
+  .topics {
+    order: 1;
+    margin-top: 8px;
+  }
+
+  .map img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .map button {
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+    font-stretch: 100%;
+  }
+
+  .jobs ol,
+  .jobs ol + .button {
+    margin-left: 0;
+  }
+
+  .jobs ol {
+    padding-left: 34px;
+  }
+
+  .jobs li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 52px;
+  }
+
+  .jobs li::before {
+    left: -34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map path.pulse {
+    display: none;
+  }
+}
