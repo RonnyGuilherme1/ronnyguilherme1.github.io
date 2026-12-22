@@ -31,13 +31,11 @@
     <canvas id="field" aria-hidden="true"></canvas>
 
     <header class="nav">
-      <a class="nav-me" href="#topo">
-        <img src="assets/img/avatar.webp" width="40" height="40" alt="" />
-        Ronny Guilherme
-      </a>
+      <a class="nav-me" href="#topo">Ronny<span> Guilherme</span></a>
       <nav aria-label="Principal">
         <a href="#projetos">Projetos</a>
         <a href="#percurso">Percurso</a>
+        <a href="#suporte">Suporte</a>
         <a href="#contato">Contato</a>
       </nav>
     </header>
@@ -45,6 +43,10 @@
     <main id="conteudo">
       <section class="hero" id="topo" data-shape="logo">
         <div class="hero-text">
+          <div class="me">
+            <img src="assets/img/avatar.webp" width="76" height="76" alt="Foto de Ronny Guilherme" />
+            <p><strong>Ronny Guilherme</strong> Caruaru, Pernambuco</p>
+          </div>
           <h1>
             <span class="line"><span>Desenvolvedor</span></span>
             <span class="line"><span>full-stack</span></span>
@@ -90,10 +92,12 @@
               <p>
                 Organiza receitas, despesas e orçamento por categoria, projeta o
                 caixa dos próximos meses e tem um assistente de IA para lançar
-                gastos conversando. É o antigo Controle Financeiro.
+                gastos conversando. As telas antigas em Flask foram migradas
+                para React, com o backend mantido em Python.
               </p>
               <p class="project-tech">Python, Flask, React, TypeScript, PostgreSQL</p>
               <a class="button button-line" href="https://controle-financeiro-uiri.onrender.com" target="_blank" rel="noopener">Abrir o Contreza</a>
+              <p class="project-wait">Pode levar até 1 minuto para abrir.</p>
             </div>
             <div class="screen">
               <img src="assets/img/contreza-site.webp" width="1380" height="862" alt="Página inicial do Contreza com uma prévia do orçamento mensal" />
@@ -106,10 +110,12 @@
               <p class="project-status">Gestão para igrejas, no ar em beta</p>
               <p>
                 Membros, tesouraria, campanhas e avisos em um só lugar, com um
-                portal no celular para quem frequenta. Começou como Igreja-ERP.
+                portal no celular para quem frequenta. Os dados de cada igreja
+                ficam separados, com permissões por perfil.
               </p>
               <p class="project-tech">TypeScript, Next.js, NestJS, Prisma, PostgreSQL, React Native</p>
               <a class="button button-line" href="https://selavium.com.br" target="_blank" rel="noopener">Abrir o Selavium</a>
+              <p class="project-wait">Pode levar até 1 minuto para abrir.</p>
             </div>
             <div class="screen">
               <img src="assets/img/selavium-painel.webp" width="1600" height="1000" alt="Painel do Selavium com membros ativos, campanhas, avisos e aniversariantes" />
@@ -123,10 +129,12 @@
               <p class="project-status">Gestão de condomínios, em fase final</p>
               <p>
                 Liga moradores, síndico e portaria no mesmo sistema: chamados,
-                encomendas, reservas, assembleias e prestação de contas.
+                encomendas, reservas, assembleias e prestação de contas. Cada
+                condomínio tem identidade e dados próprios.
               </p>
               <p class="project-tech">TypeScript, Next.js, React, Tailwind CSS, PostgreSQL</p>
               <a class="button button-line" href="https://condomiva.onrender.com" target="_blank" rel="noopener">Abrir o Condomiva</a>
+              <p class="project-wait">Pode levar até 1 minuto para abrir.</p>
             </div>
             <div class="screen">
               <img src="assets/img/condomiva-painel.webp" width="1600" height="1000" alt="Tela financeira do Condomiva com receitas, despesas e evolução do saldo" />
@@ -140,7 +148,7 @@
               <p>
                 Nasceu como controle de estoque em Flask, a tela mostrada aqui.
                 Foi reescrito e hoje cuida também das filas de treinamento e
-                manutenção.
+                manutenção. Cada pessoa vê só o que o seu perfil libera.
               </p>
               <p class="project-tech">TypeScript, Next.js, NestJS, Prisma, PostgreSQL</p>
             </div>
@@ -264,6 +272,35 @@
           </ol>
           </div>
         </div>
+      </section>
+
+      <!-- Suporte: contado como um atendimento por chat -->
+      <section class="support" id="suporte" data-shape="ribbon">
+        <h2>Experiência com suporte</h2>
+        <dl class="chat">
+          <div>
+            <dt>Onde você trabalha com suporte?</dt>
+            <dd>
+              Na Conecta Ponto e Acesso, em Caruaru. Sou Técnico de Suporte Help
+              Desk desde 2025.
+            </dd>
+          </div>
+          <div>
+            <dt>O que você resolve no dia a dia?</dt>
+            <dd>
+              Atendo empresas que usam o sistema de ponto Secullum: dúvidas
+              sobre registro de ponto, jornada e uso do sistema.
+            </dd>
+          </div>
+          <div>
+            <dt>E além do atendimento?</dt>
+            <dd>
+              Criei o Conecta Suporte, que organiza o estoque e as filas da
+              equipe. Por conta própria, faço manutenção e formatação de
+              computadores e notebooks.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section class="services" id="servicos" data-shape="ribbon">

@@ -35,6 +35,13 @@
   margin-top: 28px;
 }
 
+.project .project-wait {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: #c6cad1;
+  text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg), 0 0 20px var(--bg);
+}
+
 .screen {
   position: relative;
 }

@@ -8,6 +8,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const roomy = matchMedia("(min-width: 900px) and (min-height: 640px)");
 
+  const nav = $(".nav");
   const now = $(".now");
   const projects = $(".projects");
   const journey = $(".journey");
@@ -79,7 +80,7 @@
       }),
     { rootMargin: "0px 0px -12% 0px" }
   );
-  $$(".services li").forEach((li) => seen.observe(li));
+  $$(".services li, .chat > div").forEach((li) => seen.observe(li));
 
   const mouse = [0, 0];
   const eased = [0, 0];
@@ -202,6 +203,7 @@
     eased[1] += (mouse[1] - eased[1]) * 0.07;
     state.pointer += (pointer - state.pointer) * 0.06;
 
+    nav.classList.toggle("past-hero", scrollY > innerHeight * 0.45);
     animateWords();
     const inside = projects.getBoundingClientRect();
     let goal = pinned ? animateProjects() : animateCards();

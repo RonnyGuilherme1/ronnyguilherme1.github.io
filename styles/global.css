@@ -153,16 +153,14 @@ p {
 }
 
 .nav-me {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-weight: 560;
+  transition: opacity 0.4s;
 }
 
-.nav-me img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+/* Na abertura o nome já aparece ao lado da foto */
+.motion .nav:not(.past-hero) .nav-me {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav nav {
@@ -181,13 +179,28 @@ p {
 }
 
 @media (max-width: 560px) {
-  .nav-me {
-    font-size: 0;
-    gap: 0;
+  .nav-me span {
+    display: none;
   }
 
   .nav nav a {
     font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav nav {
+    gap: 12px;
+  }
+
+  .nav nav a {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .nav-me {
+    display: none;
   }
 }
 

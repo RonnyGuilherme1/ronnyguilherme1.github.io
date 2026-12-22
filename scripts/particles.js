@@ -32,8 +32,8 @@
         float x = p.x * cos(turn) + depth * sin(turn);
         float z = -p.x * sin(turn) + depth * cos(turn);
         float k = 1.0 / (1.0 - z * 0.45);
-        float size = mix(0.58, 0.36, uSmall);
-        vec2 at = mix(vec2(uAspect * 0.59, 0.18), vec2(0.0, 0.40), uSmall);
+        float size = mix(0.58, 0.33, uSmall);
+        vec2 at = mix(vec2(uAspect * 0.59, 0.18), vec2(0.0, 0.47), uSmall);
         vec2 q = vec2(x, p.y) * k * size + at;
         // algumas partículas orbitam soltas
         float loose = step(0.86, aRand.w);
@@ -59,7 +59,7 @@
         float d = 0.45 + move * 3.2;
         float h = -0.62 + 0.15 * sin(gx * 1.7 + t * 0.7) * cos(move * 9.0 - t * 0.5);
         color = mix(uTint, vec3(1.0), 0.12);
-        return vec4(gx / d, h / d - 0.10, 0.0, smoothstep(1.0, 0.75, move) * (1.0 - move * 0.6) * 0.85);
+        return vec4(gx / d, h / d - 0.20, 0.0, smoothstep(1.0, 0.75, move) * (1.0 - move * 0.6) * 0.85);
       }
 
       float speed = 0.012 + aRand.z * 0.03;
