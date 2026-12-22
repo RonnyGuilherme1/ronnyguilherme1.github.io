@@ -141,6 +141,7 @@
 /* Linha horizontal: --lane é a distância das trilhas até o centro da tela */
 .is-wide {
   --lane: 10vh;
+  --mid: 50%; /* altura do centro das trilhas */
   padding: 0;
 }
 
@@ -172,17 +173,17 @@
   position: absolute;
   left: var(--side);
   z-index: 2;
-  top: calc(50% - var(--lane) + 14px);
+  top: calc(var(--mid) - var(--lane) + 14px);
 }
 
 .is-wide .lane-name-ai {
-  top: 50%;
+  top: var(--mid);
   transform: translateY(-50%);
 }
 
 .is-wide .lane-name-study {
   top: auto;
-  bottom: calc(50% - var(--lane) + 14px);
+  bottom: calc(100% - var(--mid) - var(--lane) + 14px);
 }
 
 /* Some à esquerda, onde ficam os nomes das linhas */
@@ -212,7 +213,7 @@
   padding: 4px 14px 4px 0;
   text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
   position: absolute;
-  top: 50%;
+  top: var(--mid);
   transform: translateY(-50%);
 }
 
@@ -224,11 +225,11 @@
 }
 
 .is-wide .build {
-  bottom: calc(50% + var(--lane) + 34px);
+  bottom: calc(100% - var(--mid) + var(--lane) + 34px);
 }
 
 .is-wide .study {
-  top: calc(50% + var(--lane) + 34px);
+  top: calc(var(--mid) + var(--lane) + 34px);
 }
 
 .is-wide .build::before {
@@ -255,4 +256,9 @@
 
 .is-now h3 {
   color: var(--text);
+}
+
+/* Telas baixas: as trilhas descem para não encostar no título */
+.short .is-wide {
+  --mid: 60%;
 }

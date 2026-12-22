@@ -10,7 +10,7 @@
     attribute vec2 aLogo;
     attribute vec4 aRand;
     attribute float aLane;
-    uniform float uTime, uAspect, uFrom, uTo, uMix, uIntro, uDpr, uShift, uFlow, uSmall;
+    uniform float uTime, uAspect, uFrom, uTo, uMix, uIntro, uDpr, uShift, uFlow, uSmall, uMid;
     uniform vec2 uMouse;
     uniform vec3 uTint;
     varying vec3 vColor;
@@ -70,9 +70,9 @@
         float w = (x + 1.0) * uAspect + uShift * 2.0 * (uAspect + 0.1);
         float a = w * 2.6 + t * 0.25;
         color = AI;
-        return vec4(x * (uAspect + 0.1), 0.20 * sin(a) + s * s * s * 0.22, cos(a) * 0.3, 1.0 - min(abs(s) * 1.6, 0.8));
+        return vec4(x * (uAspect + 0.1), uMid + 0.20 * sin(a) + s * s * s * 0.22, cos(a) * 0.3, 1.0 - min(abs(s) * 1.6, 0.8));
       }
-      float y = (0.20 - 0.40 * aLane) + s * s * s * 0.55;
+      float y = uMid + (0.20 - 0.40 * aLane) + s * s * s * 0.55;
       y += 0.006 * sin(x * 14.0 + t * 1.6 + aLane * 2.0);
       return vec4(x * (uAspect + 0.1), y, 0.0, 1.0 - min(abs(s) * 1.7, 0.85));
     }
@@ -196,6 +196,7 @@
       gl.uniform1f(uniform("uShift"), s.shift);
       gl.uniform1f(uniform("uFlow"), s.pointer);
       gl.uniform1f(uniform("uSmall"), w / h < 1 ? 1 : 0);
+      gl.uniform1f(uniform("uMid"), s.mid);
       gl.uniform1f(uniform("uAlpha"), s.alpha);
       gl.uniform2f(uniform("uMouse"), s.mouse[0], s.mouse[1]);
       gl.uniform3f(uniform("uTint"), s.tint[0] / 255, s.tint[1] / 255, s.tint[2] / 255);

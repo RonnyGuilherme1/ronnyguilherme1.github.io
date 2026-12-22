@@ -40,6 +40,8 @@
     pinned = motion && roomy.matches;
     root.classList.toggle("motion", motion);
     root.classList.toggle("pinned", pinned);
+    root.classList.toggle("short", innerHeight < 800);
+    state.mid = innerHeight < 800 ? -0.2 : 0;
     journey.classList.toggle("is-wide", pinned);
     if (pinned) {
       travel = track.scrollWidth - innerWidth;
@@ -95,7 +97,7 @@
   }
 
   const tint = [...HOME];
-  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0 };
+  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0 };
   const ALPHA = { logo: 1, ribbon: 0.6, floor: 0.75, lanes: 1 };
 
   function animateWords() {
