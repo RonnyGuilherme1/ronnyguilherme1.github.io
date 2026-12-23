@@ -21,11 +21,11 @@
 
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles/styles.css?v=5" />
+    <link rel="stylesheet" href="styles/styles.css?v=6" />
     <script>document.documentElement.classList.add("js");</script>
-    <script src="scripts/particles.js?v=7" defer></script>
+    <script src="scripts/particles.js?v=8" defer></script>
     <script src="scripts/screens.js?v=1" defer></script>
-    <script src="scripts/main.js?v=5" defer></script>
+    <script src="scripts/main.js?v=6" defer></script>
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -420,12 +420,34 @@
 
     <footer class="contact" id="contato" data-shape="logo">
       <h2>Vamos conversar</h2>
-      <a class="contact-mail" href="mailto:ronnyguilherme.silva@outlook.com">ronnyguilherme.silva@outlook.com</a>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="assets/Curriculo_Ronny_Guilherme.pdf" download>Currículo em PDF</a></li>
+      <ul class="ways">
+        <li data-glyph="mail">
+          <a href="mailto:ronnyguilherme.silva@outlook.com">
+            <strong>E-mail</strong>
+            <span>ronnyguilherme.silva@outlook.com</span>
+          </a>
+          <button class="copy" type="button" data-copy="ronnyguilherme.silva@outlook.com" aria-label="Copiar e-mail">Copiar</button>
+        </li>
+        <li data-glyph="linkedin">
+          <a href="https://www.linkedin.com/in/ronny-guilherme/" target="_blank" rel="noopener">
+            <strong>LinkedIn</strong>
+            <span>ronny-guilherme</span>
+          </a>
+        </li>
+        <li data-glyph="github">
+          <a href="https://github.com/RonnyGuilherme1" target="_blank" rel="noopener">
+            <strong>GitHub</strong>
+            <span>RonnyGuilherme1</span>
+          </a>
+        </li>
+        <li data-glyph="file">
+          <a href="assets/Curriculo_Ronny_Guilherme.pdf" download>
+            <strong>Currículo</strong>
+            <span>Baixar em PDF</span>
+          </a>
+        </li>
       </ul>
+      <p class="sr-only" role="status" id="copiado"></p>
       <p>Ronny Guilherme, 2026</p>
     </footer>
   </body>

@@ -139,6 +139,51 @@
     jobItems.forEach((li) => li.classList.toggle("lit", li.getBoundingClientRect().top < line));
   }
 
+  // Contato: o canal em destaque estica e vira o símbolo de partículas
+  const contact = $(".contact");
+  const ways = $$(".ways li");
+  let way = 0;
+  let picked = false;
+  function showWay(n) {
+    way = n;
+    ways.forEach((li, i) => li.classList.toggle("is-on", i === n));
+  }
+  showWay(0);
+  seen.observe($(".ways")); // a lista inteira: o último item fica rente ao fim da página
+  ways.forEach((li, i) => {
+    li.style.setProperty("--i", i);
+    ["pointerenter", "focusin"].forEach((type) =>
+      li.addEventListener(type, () => {
+        picked = true;
+        showWay(i);
+      })
+    );
+  });
+  // passa sozinho até a pessoa escolher um canal
+  setInterval(() => {
+    if (!picked && !calm.matches && contact.getBoundingClientRect().top < innerHeight * 0.2) showWay((way + 1) % ways.length);
+  }, 3600);
+
+  const copy = $(".copy");
+  let copyTimer;
+  copy.addEventListener("click", async () => {
+    let done = true;
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy);
+    } catch {
+      done = false;
+      // sem permissão para copiar: deixa o endereço selecionado
+      getSelection().selectAllChildren(ways[0].querySelector("span"));
+    }
+    copy.textContent = done ? "Copiado" : "Selecionado";
+    $("#copiado").textContent = done ? "E-mail copiado" : "E-mail selecionado";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copy.textContent = "Copiar";
+      $("#copiado").textContent = "";
+    }, 2200);
+  });
+
   const mouse = [0, 0];
   const eased = [0, 0];
   let pointer = 0;
@@ -152,7 +197,7 @@
   }
 
   const tint = [...HOME];
-  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0, kick: 0 };
+  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0, kick: 0, glyph: "logo" };
   const ALPHA = { logo: 1, ribbon: 0.6, floor: 0.75, lanes: 1 };
 
   function animateWords() {
@@ -314,6 +359,12 @@
     state.alpha = level(Math.max(0, i - 1)) * (1 - state.mix) + level(i) * state.mix;
   }
 
+  // O "R" chega primeiro e só depois vira o símbolo do canal
+  function pickGlyph() {
+    const arrived = state.to === "logo" && state.from !== "logo" && state.mix > 0.9;
+    state.glyph = arrived ? ways[way].dataset.glyph : "logo";
+  }
+
   layout();
   addEventListener("resize", layout);
   calm.addEventListener("change", () => location.reload());
@@ -359,6 +410,7 @@
     root.style.setProperty("--tint", tint.map(Math.round).join(", "));
     if (pinned) animateJourney();
     pickShape();
+    pickGlyph();
     if (draw) draw(state);
   }
   requestAnimationFrame(frame);
