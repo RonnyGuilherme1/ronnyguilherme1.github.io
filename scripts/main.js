@@ -139,47 +139,54 @@
     jobItems.forEach((li) => li.classList.toggle("lit", li.getBoundingClientRect().top < line));
   }
 
-  // Contato: o canal em destaque estica e vira o símbolo de partículas
+  // Contato: os canais ficam sobre um anel de partículas
   const contact = $(".contact");
   const ways = $$(".ways li");
-  let way = 0;
-  let picked = false;
-  function showWay(n) {
-    way = n;
-    ways.forEach((li, i) => li.classList.toggle("is-on", i === n));
-  }
-  showWay(0);
-  seen.observe($(".ways")); // a lista inteira: o último item fica rente ao fim da página
+  const sizes = ways.map(() => 1);
+  let active = -1;
   ways.forEach((li, i) => {
-    li.style.setProperty("--i", i);
-    ["pointerenter", "focusin"].forEach((type) =>
-      li.addEventListener(type, () => {
-        picked = true;
-        showWay(i);
+    ["pointerenter", "focusin"].forEach((type) => li.addEventListener(type, () => (active = i)));
+    ["pointerleave", "focusout"].forEach((type) => li.addEventListener(type, () => (active = -1)));
+  });
+
+  // Frase que troca letra por letra
+  const topics = $$(".talk-words b");
+  topics.forEach((b) => {
+    b.replaceChildren(
+      ...[...b.textContent].map((letter, i) => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        span.style.setProperty("--n", i);
+        return span;
       })
     );
   });
-  // passa sozinho até a pessoa escolher um canal
+  let topic = 0;
   setInterval(() => {
-    if (!picked && !calm.matches && contact.getBoundingClientRect().top < innerHeight * 0.2) showWay((way + 1) % ways.length);
-  }, 3600);
+    if (calm.matches || contact.getBoundingClientRect().top > innerHeight * 0.5) return;
+    topics.forEach((b) => b.classList.remove("was-on"));
+    topics[topic].classList.replace("is-on", "was-on");
+    topic = (topic + 1) % topics.length;
+    topics[topic].classList.add("is-on");
+  }, 2800);
 
   const copy = $(".copy");
+  const copyLabel = copy.querySelector("em");
   let copyTimer;
   copy.addEventListener("click", async () => {
     let done = true;
     try {
       await navigator.clipboard.writeText(copy.dataset.copy);
     } catch {
-      done = false;
-      // sem permissão para copiar: deixa o endereço selecionado
-      getSelection().selectAllChildren(ways[0].querySelector("span"));
+      done = false; // sem permissão para copiar: abre o e-mail
+      location.href = `mailto:${copy.dataset.copy}`;
     }
-    copy.textContent = done ? "Copiado" : "Selecionado";
-    $("#copiado").textContent = done ? "E-mail copiado" : "E-mail selecionado";
+    if (!done) return;
+    copyLabel.textContent = "Copiado";
+    $("#copiado").textContent = "E-mail copiado";
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      copy.textContent = "Copiar";
+      copyLabel.textContent = "Copiar";
       $("#copiado").textContent = "";
     }, 2200);
   });
@@ -197,8 +204,8 @@
   }
 
   const tint = [...HOME];
-  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0, kick: 0, glyph: "logo" };
-  const ALPHA = { logo: 1, ribbon: 0.6, floor: 0.75, lanes: 1 };
+  const state = { from: "logo", to: "logo", mix: 0, intro: 0, shift: 0, alpha: 1, pointer: 0, mouse: eased, tint, time: 0, mid: 0, kick: 0, ring: [1, 0.5, 0, 0], pull: [-1.57, 0] };
+  const ALPHA = { logo: 1, ribbon: 0.6, floor: 0.75, lanes: 1, ring: 1 };
 
   function animateWords() {
     const p = progress(now) * 1.25;
@@ -359,10 +366,34 @@
     state.alpha = level(Math.max(0, i - 1)) * (1 - state.mix) + level(i) * state.mix;
   }
 
-  // O "R" chega primeiro e só depois vira o símbolo do canal
-  function pickGlyph() {
-    const arrived = state.to === "logo" && state.from !== "logo" && state.mix > 0.9;
-    state.glyph = arrived ? ways[way].dataset.glyph : "logo";
+  // Desenha o anel e apoia cada contato nele, com a mesma conta do shader
+  function animateContact() {
+    const box = contact.getBoundingClientRect();
+    if (box.top > innerHeight) return;
+    const half = innerHeight / 2;
+    const aspect = innerWidth / innerHeight;
+    const tall = aspect < 1;
+    const rx = tall ? Math.max(0.62, aspect * 1.12) : Math.min(aspect * 0.74, 1.3);
+    const ry = Math.max(tall ? 0.46 : 0.56, 165 / half) + eased[1] * 0.05;
+    const center = 0.06 + 1 - (box.top + box.height / 2) / half;
+    const roll = -0.05 + eased[0] * 0.06 + Math.sin(state.time * 0.35) * 0.012;
+    state.ring = [rx, ry, center, roll];
+
+    const enter = smooth(clamp((state.mix - 0.45) / 0.55));
+    const step = Math.min(innerWidth * 0.232, 196) / half;
+    ways.forEach((li, i) => {
+      const goal = active === i ? 1.28 : active >= 0 ? 0.92 : 1;
+      sizes[i] += (goal - sizes[i]) * 0.14;
+      const rest = -Math.acos(clamp(((i - 1.5) * step) / rx, -1, 1));
+      // chegam correndo pelo anel, um atrás do outro
+      const a = rest - (1 - enter) * (1.5 + i * 0.25);
+      const x = Math.cos(a) * rx;
+      const y = Math.sin(a) * ry + x * roll + 0.06 + Math.sin(state.time * 0.9 + i * 1.7) * 0.008;
+      li.style.transform = `translate3d(${(x * half).toFixed(1)}px, ${(-y * half).toFixed(1)}px, 0) scale(${sizes[i].toFixed(3)})`;
+      li.style.opacity = enter;
+      if (active === i) state.pull[0] = a;
+    });
+    state.pull[1] += ((active >= 0 ? 1 : 0) - state.pull[1]) * 0.08;
   }
 
   layout();
@@ -410,7 +441,7 @@
     root.style.setProperty("--tint", tint.map(Math.round).join(", "));
     if (pinned) animateJourney();
     pickShape();
-    pickGlyph();
+    animateContact();
     if (draw) draw(state);
   }
   requestAnimationFrame(frame);
